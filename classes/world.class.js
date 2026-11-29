@@ -31,6 +31,7 @@ class World {
 
     run() {
         setStoppableInterval(() => {
+            this.checkGameEnd();
             if (this.character.isDead()) {
                 return;
             }
@@ -254,5 +255,19 @@ class World {
         this.addToMap(this.lifeBar);
         this.addToMap(this.coinBar);
         this.addToMap(this.poisonBar);
+    }
+
+
+    checkGameEnd() {
+        if (this.character.isDead() && this.character.isAnimationDone) {
+            endGame(false);
+        }
+        this.level.enemies.forEach((enemy) => {
+            if (enemy instanceof Endboss) {
+                if (enemy.isDead() && enemy.isAnimationDone) {
+                    endGame(true);
+                }
+            }
+        });
     }
 }

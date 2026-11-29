@@ -44,5 +44,15 @@ function startGame() {
 }
 
 
+function endGame(hasWon) {
+    stopGame();
+    if (hasWon) {
+        console.log('win');
+    } else {
+        console.log('lose');
+    }
+}
+
+
 window.addEventListener('keydown', (event) => setKey(event, true));
 window.addEventListener('keyup', (event) => setKey(event, false));
