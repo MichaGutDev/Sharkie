@@ -66,31 +66,31 @@ canvas {
     line-height: 1;
     letter-spacing: 0.4cqh;
     color: #fceb21;
-    text-shadow: 0.83cqh 0.83cqh 0 #521b7e;
+    text-shadow: 0.8cqh 0.8cqh 0 #521b7e;
 }
 
 .start-text {
-    margin: 0 0 3.75cqh;
-    font-size: 3.75cqh;
+    margin: 0 0 3.8cqh;
+    font-size: 3.8cqh;
     font-weight: 800;
     text-align: center;
     text-wrap: balance;
-    text-shadow: 0 0.42cqh 0.83cqh rgba(0, 0, 0, 0.6);
+    text-shadow: 0 0.4cqh 0.8cqh rgba(0, 0, 0, 0.6);
 }
 
 .start-icons {
     position: absolute;
-    top: 3.33cqh;
-    right: 3.33cqh;
+    top: 3.3cqh;
+    right: 3.3cqh;
     display: flex;
-    gap: 2.08cqh;
+    gap: 2.1cqh;
 }
 
 .btn {
     font-family: "Luckiest Guy", cursive;
     font-weight: 400;
-    border: 0.83cqh solid white;
-    border-radius: 3.33cqh;
+    border: 0.8cqh solid white;
+    border-radius: 3.3cqh;
     cursor: pointer;
     min-height: 44px;
 }
@@ -98,14 +98,14 @@ canvas {
 .btn-purple {
     width: 50cqh;
     height: 12.5cqh;
-    font-size: 6.25cqh;
+    font-size: 6.3cqh;
     background-color: #521b7e;
     color: white;
 }
 
 .btn-yellow {
     width: 50cqh;
-    height: 10.83cqh;
+    height: 10.8cqh;
     font-size: 5cqh;
     background-color: #fceb21;
     color: #1c1756;
@@ -113,12 +113,12 @@ canvas {
 
 .btn-icon {
     padding: 0;
-    width: 9.17cqh;
-    height: 9.17cqh;
+    width: 9.2cqh;
+    height: 9.2cqh;
     min-width: 44px;
     min-height: 44px;
     border-radius: 2.9cqh;
-    border: 0.625cqh solid white;
+    border: 0.6cqh solid white;
     background-color: #521b7e;
     color: white;
     display: flex;
@@ -134,14 +134,14 @@ canvas {
 
 .btn-end {
     width: auto;
-    height: 11.25cqh;
+    height: 11.3cqh;
     font-size: 4.6cqh;
     padding: 0 5cqh;
 }
 
 .legal-link {
     position: absolute;
-    left: 4.17cqh;
+    left: 4.2cqh;
     bottom: 2.9cqh;
     font-size: 2.9cqh;
     font-weight: 700;
@@ -189,7 +189,7 @@ canvas {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 1.25cqh;
+    gap: 1.3cqh;
 }
 
 .game-over-title {
@@ -208,8 +208,8 @@ canvas {
 }
 
 .game-over-text {
-    margin: 0 0 2.08cqh;
-    font-size: 3.54cqh;
+    margin: 0 0 2.1cqh;
+    font-size: 3.5cqh;
     font-weight: 800;
 }
 
