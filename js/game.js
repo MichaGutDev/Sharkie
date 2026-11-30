@@ -47,9 +47,9 @@ function startGame() {
 function endGame(hasWon) {
     stopGame();
     if (hasWon) {
-        console.log('win');
+        document.getElementById('winScreen').classList.remove('d-none');
     } else {
-        console.log('lose');
+        document.getElementById('gameOverScreen').classList.remove('d-none');
     }
 }
 
