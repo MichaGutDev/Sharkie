@@ -178,6 +178,46 @@ canvas {
     gap: 2.5cqh;
 }
 
+.game-over-screen {
+    background-image:
+        linear-gradient(rgba(28, 23, 86, 0.7), rgba(28, 23, 86, 0.7)),
+        url("./img/3. Background/Light/full.png");
+    background-size: cover;
+    background-position: center;
+    background-color: #0b3a5c;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25cqh;
+}
+
+.game-over-title {
+    margin: 0;
+}
+
+.game-over-title img {
+    display: block;
+    width: 91.7cqh;
+}
+
+.game-over-sharkie {
+    width: 39.6cqh;
+    height: 39.6cqh;
+    object-fit: contain;
+}
+
+.game-over-text {
+    margin: 0 0 2.08cqh;
+    font-size: 3.54cqh;
+    font-weight: 800;
+}
+
+.game-over-buttons {
+    display: flex;
+    gap: 2.5cqh;
+}
+
 .d-none {
     display: none;
 }
