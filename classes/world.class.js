@@ -259,12 +259,12 @@ class World {
 
 
     checkGameEnd() {
-        if (this.character.isDead() && this.character.isAnimationDone) {
+        if (this.character.isDeathAnimationDone()) {
             endGame(false);
         }
         this.level.enemies.forEach((enemy) => {
             if (enemy instanceof Endboss) {
-                if (enemy.isDead() && enemy.isAnimationDone) {
+                if (enemy.isDeathAnimationDone()) {
                     endGame(true);
                 }
             }

@@ -31,14 +31,21 @@ class MovableObject extends DrawableObject {
             this.isAnimationDone = true;
         }
     }
-    
-    
+
+
     checkAnimationChange(animation) {
         if (animation.images != this.currentAnimation) {
             this.currentImage = 0;
             this.isAnimationDone = false;
             this.currentAnimation = animation.images;
         }
+    }
+
+
+    isDeathAnimationDone() {
+        return this.isDead() &&
+            this.currentAnimation == this.IMAGES_DEAD &&
+            this.isAnimationDone;
     }
 
 
