@@ -78,6 +78,14 @@ canvas {
     text-shadow: 0 0.42cqh 0.83cqh rgba(0, 0, 0, 0.6);
 }
 
+.start-icons {
+    position: absolute;
+    top: 3.33cqh;
+    right: 3.33cqh;
+    display: flex;
+    gap: 2.08cqh;
+}
+
 .btn {
     font-family: "Luckiest Guy", cursive;
     font-weight: 400;
@@ -103,14 +111,6 @@ canvas {
     color: #1c1756;
 }
 
-.start-icons {
-    position: absolute;
-    top: 3.33cqh;
-    right: 3.33cqh;
-    display: flex;
-    gap: 2.08cqh;
-}
-
 .btn-icon {
     padding: 0;
     width: 9.17cqh;
@@ -132,6 +132,13 @@ canvas {
     height: 50%;
 }
 
+.btn-end {
+    width: auto;
+    height: 11.25cqh;
+    font-size: 4.6cqh;
+    padding: 0 5cqh;
+}
+
 .legal-link {
     position: absolute;
     left: 4.17cqh;
@@ -144,6 +151,31 @@ canvas {
 
 .legal-link:hover {
     color: #fceb21;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.win-screen {
+    background-image: url("./img/6.Botones/Tittles/You win/Mesa de trabajo 1.png");
+    background-size: cover;
+    background-position: center;
+    background-color: #bdb9d1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 5.4cqh 5.8cqh;
+}
+
+.win-buttons {
+    display: flex;
+    gap: 2.5cqh;
 }
 
 .d-none {
