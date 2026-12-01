@@ -70,5 +70,24 @@ function hideEndScreens() {
 }
 
 
+function openHowTo() {
+    const dialog = document.getElementById('howToDialog');
+    dialog.showModal();
+}
+
+
+function closeHowTo() {
+    const dialog = document.getElementById('howToDialog');
+    dialog.close();
+}
+
+
+function closeOnBackdrop(event) {
+    if (event.target === event.currentTarget) {
+        closeHowTo();
+    }
+}
+
+
 window.addEventListener('keydown', (event) => setKey(event, true));
 window.addEventListener('keyup', (event) => setKey(event, false));

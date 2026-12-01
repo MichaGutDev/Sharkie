@@ -58,7 +58,7 @@
                     <h1 class="start-title">SHARKIE</h1>
                     <p class="start-text">Dive in, collect poison and defeat the Orca!</p>
                     <button onclick="startGame()" class="btn btn-purple">START</button>
-                    <button class="btn btn-yellow">HOW TO PLAY</button>
+                    <button onclick="openHowTo()" class="btn btn-yellow">HOW TO PLAY</button>
                 </div>
                 <a class="legal-link" href="./impressum.html">Legal notice</a>
             </div>
@@ -80,6 +80,99 @@
                     <button onclick="goHome()" class="btn btn-purple btn-end">HOME</button>
                 </div>
             </div>
+            <dialog onclick="closeOnBackdrop(event)" id="howToDialog" class="how-to-dialog">
+                <div class="how-to-content">
+                    <div class="how-to-header">
+                        <h2 class="how-to-title">HOW TO PLAY</h2>
+                        <button onclick="closeHowTo()" class="btn-icon" aria-label="Close">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" aria-hidden="true">
+                                <path d="M6 6l12 12"></path>
+                                <path d="M18 6 6 18"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="how-to-columns">
+                        <div class="how-to-column">
+                            <h3 class="how-to-subtitle">CONTROLS</h3>
+                            <div class="how-to-row">
+                                <div class="how-to-keys">
+                                    <kbd class="key">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M19 12H5"></path>
+                                            <path d="M11 6l-6 6 6 6"></path>
+                                        </svg>
+                                        <span class="visually-hidden">Arrow left</span>
+                                    </kbd>
+                                    <kbd class="key">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M12 19V5"></path>
+                                            <path d="M6 11l6-6 6 6"></path>
+                                        </svg>
+                                        <span class="visually-hidden">Arrow up</span>
+                                    </kbd>
+                                    <kbd class="key">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M12 5v14"></path>
+                                            <path d="M6 13l6 6 6-6"></path>
+                                        </svg>
+                                        <span class="visually-hidden">Arrow down</span>
+                                    </kbd>
+                                    <kbd class="key">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M5 12h14"></path>
+                                            <path d="M13 6l6 6-6 6"></path>
+                                        </svg>
+                                        <span class="visually-hidden">Arrow right</span>
+                                    </kbd>
+                                </div>
+                                <span class="how-to-label">Swim</span>
+                            </div>
+                            <div class="how-to-row">
+                                <div class="how-to-keys">
+                                    <kbd class="key key-wide">SPACE</kbd>
+                                </div>
+                                <span class="how-to-label">Fin slap</span>
+                            </div>
+                            <div class="how-to-row">
+                                <div class="how-to-keys">
+                                    <kbd class="key">D</kbd>
+                                </div>
+                                <span class="how-to-label">Bubble</span>
+                            </div>
+                            <div class="how-to-row">
+                                <div class="how-to-keys">
+                                    <kbd class="key">F</kbd>
+                                </div>
+                                <span class="how-to-label">Poison bubble</span>
+                            </div>
+                        </div>
+                        <div class="how-to-column">
+                            <h3 class="how-to-subtitle">WHO BEATS WHOM</h3>
+                            <div class="how-to-enemy">
+                                <img src="./img/2.Enemy/2 Jelly fish/Regular damage/Lila 1.png" alt="">
+                                <span>Jellyfish: Bubble (D)</span>
+                            </div>
+                            <div class="how-to-enemy">
+                                <img src="./img/2.Enemy/1.Puffer fish (3 color options)/1.Swim/1.swim1.png" alt="">
+                                <span>Puffer fish: Fin slap (Space)</span>
+                            </div>
+                            <div class="how-to-enemy">
+                                <img src="./img/2.Enemy/3 Final Enemy/2.floating/1.png" alt="">
+                                <span>Orca: Poison bubble (F)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="how-to-tip">
+                        <img src="./img/4. Marcadores/Posión/Light - Left.png" alt="">
+                        <span>Collect poison bottles for the Orca. Five hits defeat him. Watch his attack and swim away!</span>
+                    </div>
+                </div>
+            </dialog>
         </div>
     </main>
 </body>
