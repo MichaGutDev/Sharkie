@@ -7,6 +7,7 @@ function init() {
     canvas = document.getElementById('canvas');
     initLevel();
     world = new World(canvas, keyboard);
+    playSound(SOUNDS.background);
 }
 
 
@@ -33,6 +34,7 @@ function stopGame() {
     intervalIds.forEach(clearInterval);
     intervalIds = [];
     cancelAnimationFrame(world.animationFrameId);
+    stopAllSounds();
 }
 
 

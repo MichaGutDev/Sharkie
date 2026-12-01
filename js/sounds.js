@@ -1,0 +1,32 @@
+const SOUNDS = {
+    background: new Audio('./audio/background.mp3'),
+    bubble: new Audio('./audio/bubble-pop.mp3'),
+    poisonBubble: new Audio('./audio/bubble-poison.mp3'),
+    slap: new Audio('./audio/slap.mp3'),
+    coin: new Audio('./audio/coin.mp3'),
+    bottle: new Audio('./audio/bottle-collect.mp3'),
+    sharkieHurt: new Audio('./audio/sharkie-hurt.mp3'),
+    snore: new Audio('./audio/snore.mp3'),
+    orcaHurt: new Audio('./audio/orca-hurt.mp3'),
+    orcaBite: new Audio('./audio/orca-bite.mp3'),
+    victory: new Audio('./audio/victory.mp3'),
+    gameOver: new Audio('./audio/game-over.mp3')
+};
+
+SOUNDS.background.loop = true;
+SOUNDS.snore.loop = true;
+SOUNDS.background.volume = 0.3;
+
+function playSound(sound) {
+    sound.currentTime = 0;
+    sound.play();
+}
+
+
+function stopAllSounds() {
+    Object.values(SOUNDS).forEach(sound => {
+        sound.pause();
+        sound.currentTime = 0;
+    });
+}
+
