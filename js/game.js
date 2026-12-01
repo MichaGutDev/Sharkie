@@ -54,5 +54,12 @@ function endGame(hasWon) {
 }
 
 
+function restartGame() {
+    document.getElementById('winScreen').classList.add('d-none');
+    document.getElementById('gameOverScreen').classList.add('d-none');
+    init();
+}
+
+
 window.addEventListener('keydown', (event) => setKey(event, true));
 window.addEventListener('keyup', (event) => setKey(event, false));
