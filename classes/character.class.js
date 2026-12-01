@@ -287,6 +287,7 @@ class Character extends MovableObject {
     checkSleepDone() {
         if (this.isSleep() && this.isAnimationDone && !this.isAsleep && !this.isDead()) {
             this.isAsleep = true;
+            playSound(SOUNDS.snore);
             this.offset.top += this.SLEEP_SPACE;
             this.offset.bottom -= this.SLEEP_SPACE;
         }
@@ -304,6 +305,7 @@ class Character extends MovableObject {
     wakeUp() {
         if (this.isAsleep) {
             this.isAsleep = false;
+            SOUNDS.snore.pause();
             this.y += this.SLEEP_SPACE; // idle image starts where the sleeping image was, then rise() lifts him
             this.offset.top -= this.SLEEP_SPACE;
             this.offset.bottom += this.SLEEP_SPACE;
@@ -343,10 +345,12 @@ class Character extends MovableObject {
 
     collectCoin() {
         this.coins += 1;
+        playSound(SOUNDS.coin);
     }
 
 
     collectPoison() {
         this.poisons += 1;
+        playSound(SOUNDS.bottle);
     }
 }

@@ -53,6 +53,7 @@ class World {
     checkBubble() {
         if (this.keyboard.D && !this.character.isShootingBubble && Date.now() - this.lastBubble > 600) {
             this.character.isShootingBubble = true;
+            playSound(SOUNDS.bubble);
             this.lastBubble = Date.now();
         }
     }
@@ -62,6 +63,7 @@ class World {
         if (this.keyboard.F && !this.character.isShootingBubble && Date.now() - this.lastBubble > 600 && this.character.poisons > 0) {
             this.character.isShootingBubble = true;
             this.character.isShootingPoison = true;
+            playSound(SOUNDS.poisonBubble);
             this.lastBubble = Date.now();
             this.character.poisons -= 1;
             this.poisonBar.setPercentage(this.character.poisons * 10);
@@ -78,6 +80,7 @@ class World {
                 }
                 if (bubble.isPoisoned && enemy instanceof Endboss && enemy.hasAppeared && !enemy.isDead() && bubble.isColliding(enemy)) {
                     enemy.hit(20);
+                    playSound(SOUNDS.orcaHurt);
                     bubble.hasHit = true;
                 }
             });
@@ -113,6 +116,7 @@ class World {
     checkFinSlap() {
         if (this.keyboard.SPACE && !this.character.isFinSlapping) {
             this.character.isFinSlapping = true;
+            playSound(SOUNDS.slap);
         }
     }
 
@@ -162,6 +166,7 @@ class World {
                 enemy.targetY = enemy.y + (sharkie.y + sharkie.height / 2) - (orca.y + orca.height / 2);
                 enemy.targetX = enemy.x + (sharkie.x + sharkie.width / 2) - orca.x;
                 enemy.isAttacking = true;
+                playSound(SOUNDS.orcaBite);
             }
         });
     }
@@ -186,6 +191,7 @@ class World {
                     damage = 25;
                 }
                 this.character.hit(damage);
+                playSound(SOUNDS.sharkieHurt);
                 this.lifeBar.setPercentage(this.character.energy);
             }
         });
