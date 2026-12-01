@@ -55,9 +55,20 @@ function endGame(hasWon) {
 
 
 function restartGame() {
+    hideEndScreens();
+    init();
+}
+
+
+function goHome() {
+    hideEndScreens();
+    document.getElementById('startScreen').classList.remove('d-none');
+}
+
+
+function hideEndScreens() {
     document.getElementById('winScreen').classList.add('d-none');
     document.getElementById('gameOverScreen').classList.add('d-none');
-    init();
 }
 
 
