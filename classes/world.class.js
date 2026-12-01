@@ -53,7 +53,6 @@ class World {
     checkBubble() {
         if (this.keyboard.D && !this.character.isShootingBubble && Date.now() - this.lastBubble > 600) {
             this.character.isShootingBubble = true;
-            playSound(SOUNDS.bubble);
             this.lastBubble = Date.now();
         }
     }
@@ -63,7 +62,6 @@ class World {
         if (this.keyboard.F && !this.character.isShootingBubble && Date.now() - this.lastBubble > 600 && this.character.poisons > 0) {
             this.character.isShootingBubble = true;
             this.character.isShootingPoison = true;
-            playSound(SOUNDS.poisonBubble);
             this.lastBubble = Date.now();
             this.character.poisons -= 1;
             this.poisonBar.setPercentage(this.character.poisons * 10);
@@ -180,6 +178,11 @@ class World {
         }
         let bubble = new Bubble(x, character.y + 170, character.otherDirection, character.isShootingPoison);
         this.bubbles.push(bubble);
+        if (character.isShootingPoison) {
+            playSound(SOUNDS.poisonBubble);
+        } else {
+            playSound(SOUNDS.bubble);
+        }
     }
 
 
