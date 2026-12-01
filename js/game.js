@@ -48,8 +48,10 @@ function endGame(hasWon) {
     stopGame();
     if (hasWon) {
         document.getElementById('winScreen').classList.remove('d-none');
+        playSound(SOUNDS.victory);
     } else {
         document.getElementById('gameOverScreen').classList.remove('d-none');
+        playSound(SOUNDS.gameOver);
     }
 }
 
