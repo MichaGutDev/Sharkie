@@ -52,8 +52,16 @@ function updateMuteButton() {
 
 function toggleMute() {
     isMuted = !isMuted;
+    localStorage.setItem('isMuted', isMuted);
     applyMute();
     updateMuteButton();
     document.activeElement.blur();
+}
+
+
+function loadMuteState() {
+    isMuted = localStorage.getItem('isMuted') === 'true';
+    applyMute();
+    updateMuteButton();
 }
 
