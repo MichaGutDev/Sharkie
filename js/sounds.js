@@ -16,6 +16,7 @@ const SOUNDS = {
 SOUNDS.background.loop = true;
 SOUNDS.snore.loop = true;
 SOUNDS.background.volume = 0.3;
+let isMuted = false;
 
 function playSound(sound) {
     sound.currentTime = 0;
@@ -28,5 +29,31 @@ function stopAllSounds() {
         sound.pause();
         sound.currentTime = 0;
     });
+}
+
+
+function applyMute() {
+    Object.values(SOUNDS).forEach(sound => {
+        sound.muted = isMuted;
+    });
+}
+
+
+function updateMuteButton() {
+    document.getElementById('soundOnIcon').classList.toggle('d-none', isMuted);
+    document.getElementById('soundOffIcon').classList.toggle('d-none', !isMuted);
+    if (isMuted) {
+        document.getElementById('muteButton').setAttribute('aria-label', 'Unmute sound');
+    } else {
+        document.getElementById('muteButton').setAttribute('aria-label', 'Mute sound');
+    }
+}
+
+
+function toggleMute() {
+    isMuted = !isMuted;
+    applyMute();
+    updateMuteButton();
+    document.activeElement.blur();
 }
 

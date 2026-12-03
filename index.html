@@ -36,25 +36,6 @@
             </canvas>
             <div id="startScreen" class="screen start-screen">
                 <img class="start-sharkie" src="./img/1.Sharkie/1.IDLE/1.png" alt="Sharkie">
-                <div class="start-icons">
-                    <button class="btn-icon" aria-label="Sound">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
-                            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
-                            <path d="M19 5a10 10 0 0 1 0 14"></path>
-                        </svg>
-                    </button>
-                    <button class="btn-icon" aria-label="Fullscreen">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M8 3H3v5"></path>
-                            <path d="M16 3h5v5"></path>
-                            <path d="M3 16v5h5"></path>
-                            <path d="M21 16v5h-5"></path>
-                        </svg>
-                    </button>
-                </div>
                 <div class="start-menu">
                     <h1 class="start-title">SHARKIE</h1>
                     <p class="start-text">Dive in, collect poison and defeat the Orca!</p>
@@ -80,6 +61,31 @@
                     <button onclick="restartGame()" class="btn btn-yellow btn-end">TRY AGAIN</button>
                     <button onclick="goHome()" class="btn btn-purple btn-end">HOME</button>
                 </div>
+            </div>
+            <div class="game-icons">
+                <button id="muteButton" onclick="toggleMute()" class="btn-icon" aria-label="Mute sound">
+                    <svg id="soundOnIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+                        <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                        <path d="M19 5a10 10 0 0 1 0 14"></path>
+                    </svg>
+                    <svg class="d-none" id="soundOffIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+                        <path d="M22 9l-6 6"></path>
+                        <path d="M16 9l6 6"></path>
+                    </svg>
+                </button>
+                <button class="btn-icon" aria-label="Fullscreen">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 3H3v5"></path>
+                        <path d="M16 3h5v5"></path>
+                        <path d="M3 16v5h5"></path>
+                        <path d="M21 16v5h-5"></path>
+                    </svg>
+                </button>
             </div>
             <dialog onclick="closeOnBackdrop(event)" id="howToDialog" class="how-to-dialog">
                 <div class="how-to-content">
