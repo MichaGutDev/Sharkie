@@ -1,0 +1,163 @@
+/* Dialog */
+
+.how-to-dialog {
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: none;
+    max-height: none;
+}
+
+.how-to-dialog::backdrop {
+    background-color: rgba(28, 23, 86, 0.6);
+}
+
+.how-to-content {
+    width: 133.3cqh;
+    height: 88.3cqh;
+    box-sizing: border-box;
+    padding: 5cqh 5.8cqh;
+    border: 0.8cqh solid white;
+    border-radius: 6.7cqh;
+    background-color: #bdb9d1;
+    color: #1c1756;
+    font-family: "Nunito", sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 2.9cqh;
+}
+
+/* End Dialog */
+
+/* Header */
+
+.how-to-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.how-to-title {
+    margin: 0;
+    font-family: "Luckiest Guy", cursive;
+    font-weight: 400;
+    font-size: 7.1cqh;
+    color: white;
+    text-shadow: 0.6cqh 0.6cqh 0 #521b7e;
+}
+
+/* End Header */
+
+/* Columns */
+
+.how-to-columns {
+    display: flex;
+    gap: 4.6cqh;
+    flex-grow: 1;
+}
+
+.how-to-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2.1cqh;
+}
+
+.how-to-subtitle {
+    margin: 0;
+    font-family: "Luckiest Guy", cursive;
+    font-weight: 400;
+    font-size: 4.2cqh;
+    color: #521b7e;
+}
+
+/* End Columns */
+
+/* Controls */
+
+.how-to-row {
+    display: flex;
+    align-items: center;
+    gap: 2.5cqh;
+}
+
+.how-to-keys {
+    display: flex;
+    gap: 0.8cqh;
+    width: 27.5cqh;
+}
+
+.key {
+    width: 6.3cqh;
+    height: 6.3cqh;
+    box-sizing: border-box;
+    border: 0.4cqh solid white;
+    border-radius: 1.9cqh;
+    background-color: #80ffe0;
+    color: #521b7e;
+    font-family: "Luckiest Guy", sans-serif;
+    font-size: 3.5cqh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.key img {
+    width: 60%;
+    height: 60%;
+}
+
+.key-wide {
+    width: 25cqh;
+    font-size: 3.1cqh;
+}
+
+.how-to-label {
+    font-size: 3.3cqh;
+    font-weight: 800;
+}
+
+/* End Controls */
+
+/* Enemies */
+
+.how-to-enemy {
+    display: flex;
+    align-items: center;
+    gap: 2.5cqh;
+    padding: 0.8cqh 2.5cqh;
+    border-radius: 2.9cqh;
+    background-color: rgba(255, 255, 255, 0.45);
+    font-size: 3.1cqh;
+    font-weight: 800;
+}
+
+.how-to-enemy img {
+    width: 8.3cqh;
+    height: 10.8cqh;
+    object-fit: contain;
+}
+
+/* End Enemies */
+
+/* Tip */
+
+.how-to-tip {
+    display: flex;
+    align-items: center;
+    gap: 2.1cqh;
+    padding: 1.7cqh 2.9cqh;
+    border-radius: 3.3cqh;
+    background-color: #521b7e;
+    color: white;
+    font-size: 3.1cqh;
+    font-weight: 800;
+}
+
+.how-to-tip img {
+    width: 5.4cqh;
+    height: 7.5cqh;
+    object-fit: contain;
+}
+
+/* End Tip */

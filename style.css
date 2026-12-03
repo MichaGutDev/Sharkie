@@ -1,3 +1,5 @@
+/* Page Layout */
+
 body {
     margin: 0;
     height: 100dvh;
@@ -32,51 +34,9 @@ canvas {
     color: white;
 }
 
-.start-screen {
-    background-image:
-        linear-gradient(rgba(28, 23, 86, 0.35), rgba(28, 23, 86, 0.35)),
-        url("./img/3. Background/Light/full.png");
-    background-size: cover;
-    background-position: center;
-}
+/* End Page Layout */
 
-.start-sharkie {
-    position: absolute;
-    left: 5cqh;
-    top: 25cqh;
-    width: 62.5cqh;
-}
-
-.start-menu {
-    position: absolute;
-    right: 10cqh;
-    top: 14.6cqh;
-    width: 70.8cqh;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    gap: 2.9cqh;
-}
-
-.start-title {
-    margin: 0;
-    font-family: "Luckiest Guy", cursive;
-    font-weight: 400;
-    font-size: 17.5cqh;
-    line-height: 1;
-    letter-spacing: 0.4cqh;
-    color: #fceb21;
-    text-shadow: 0.8cqh 0.8cqh 0 #521b7e;
-}
-
-.start-text {
-    margin: 0 0 3.8cqh;
-    font-size: 3.8cqh;
-    font-weight: 800;
-    text-align: center;
-    text-wrap: balance;
-    text-shadow: 0 0.4cqh 0.8cqh rgba(0, 0, 0, 0.6);
-}
+/* Game Icons */
 
 .game-icons {
     position: absolute;
@@ -85,6 +45,10 @@ canvas {
     display: flex;
     gap: 2.1cqh;
 }
+
+/* End Game Icons */
+
+/* Buttons */
 
 .btn {
     font-family: "Luckiest Guy", cursive;
@@ -139,19 +103,9 @@ canvas {
     padding: 0 5cqh;
 }
 
-.legal-link {
-    position: absolute;
-    left: 4.2cqh;
-    bottom: 2.9cqh;
-    font-size: 2.9cqh;
-    font-weight: 700;
-    color: white;
-    text-decoration: none;
-}
+/* End Buttons */
 
-.legal-link:hover {
-    color: #fceb21;
-}
+/* Utilities */
 
 .visually-hidden {
     position: absolute;
@@ -162,264 +116,8 @@ canvas {
     white-space: nowrap;
 }
 
-.win-screen {
-    background-image: url("./img/6.Botones/Tittles/You win/Mesa de trabajo 1.png");
-    background-size: cover;
-    background-position: center;
-    background-color: #bdb9d1;
-    display: flex;
-    justify-content: flex-end;
-    align-items: flex-end;
-    padding: 5.4cqh 5.8cqh;
-}
-
-.win-buttons {
-    display: flex;
-    gap: 2.5cqh;
-}
-
-.game-over-screen {
-    background-image:
-        linear-gradient(rgba(28, 23, 86, 0.7), rgba(28, 23, 86, 0.7)),
-        url("./img/3. Background/Light/full.png");
-    background-size: cover;
-    background-position: center;
-    background-color: #0b3a5c;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 1.3cqh;
-}
-
-.game-over-title {
-    margin: 0;
-}
-
-.game-over-title img {
-    display: block;
-    width: 91.7cqh;
-}
-
-.game-over-sharkie {
-    width: 39.6cqh;
-    height: 39.6cqh;
-    object-fit: contain;
-}
-
-.game-over-text {
-    margin: 0 0 2.1cqh;
-    font-size: 3.5cqh;
-    font-weight: 800;
-}
-
-.game-over-buttons {
-    display: flex;
-    gap: 2.5cqh;
-}
-
-.how-to-dialog {
-    padding: 0;
-    border: none;
-    background: transparent;
-    max-width: none;
-    max-height: none;
-}
-
-.how-to-dialog::backdrop {
-    background-color: rgba(28, 23, 86, 0.6);
-}
-
-.how-to-content {
-    width: 133.3cqh;
-    height: 88.3cqh;
-    box-sizing: border-box;
-    padding: 5cqh 5.8cqh;
-    border: 0.8cqh solid white;
-    border-radius: 6.7cqh;
-    background-color: #bdb9d1;
-    color: #1c1756;
-    font-family: "Nunito", sans-serif;
-    display: flex;
-    flex-direction: column;
-    gap: 2.9cqh;
-}
-
-.how-to-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.how-to-title {
-    margin: 0;
-    font-family: "Luckiest Guy", cursive;
-    font-weight: 400;
-    font-size: 7.1cqh;
-    color: white;
-    text-shadow: 0.6cqh 0.6cqh 0 #521b7e;
-}
-
-.how-to-columns {
-    display: flex;
-    gap: 4.6cqh;
-    flex-grow: 1;
-}
-
-.how-to-column {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 2.1cqh;
-}
-
-.how-to-subtitle {
-    margin: 0;
-    font-family: "Luckiest Guy", cursive;
-    font-weight: 400;
-    font-size: 4.2cqh;
-    color: #521b7e;
-}
-
-.how-to-row {
-    display: flex;
-    align-items: center;
-    gap: 2.5cqh;
-}
-
-.how-to-keys {
-    display: flex;
-    gap: 0.8cqh;
-    width: 27.5cqh;
-}
-
-.key {
-    width: 6.3cqh;
-    height: 6.3cqh;
-    box-sizing: border-box;
-    border: 0.4cqh solid white;
-    border-radius: 1.9cqh;
-    background-color: #80ffe0;
-    color: #521b7e;
-    font-family: "Luckiest Guy", sans-serif;
-    font-size: 3.5cqh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.key img {
-    width: 60%;
-    height: 60%;
-}
-
-.key-wide {
-    width: 25cqh;
-    font-size: 3.1cqh;
-}
-
-.how-to-label {
-    font-size: 3.3cqh;
-    font-weight: 800;
-}
-
-.how-to-enemy {
-    display: flex;
-    align-items: center;
-    gap: 2.5cqh;
-    padding: 0.8cqh 2.5cqh;
-    border-radius: 2.9cqh;
-    background-color: rgba(255, 255, 255, 0.45);
-    font-size: 3.1cqh;
-    font-weight: 800;
-}
-
-.how-to-enemy img {
-    width: 8.3cqh;
-    height: 10.8cqh;
-    object-fit: contain;
-}
-
-.how-to-tip {
-    display: flex;
-    align-items: center;
-    gap: 2.1cqh;
-    padding: 1.7cqh 2.9cqh;
-    border-radius: 3.3cqh;
-    background-color: #521b7e;
-    color: white;
-    font-size: 3.1cqh;
-    font-weight: 800;
-}
-
-.how-to-tip img {
-    width: 5.4cqh;
-    height: 7.5cqh;
-    object-fit: contain;
-}
-
-.legal-screen {
-    background-color: #bdb9d1;
-    box-sizing: border-box;
-    padding: 5.8cqh 8.3cqh;
-    display: flex;
-    flex-direction: column;
-    gap: 2.9cqh;
-}
-
-.legal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.legal-title {
-    margin: 0;
-    font-family: "Luckiest Guy", sans-serif;
-    font-weight: 400;
-    font-size: 8.3cqh;
-    text-shadow: 0.6cqh 0.6cqh 0 #521b7e;
-}
-
-.btn-back {
-    height: 9.2cqh;
-    padding: 0 3.8cqh;
-    border-width: 0.6cqh;
-    border-radius: 2.9cqh;
-    font-size: 3.8cqh;
-    background-color: #521b7e;
-    color: white;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-}
-
-.legal-box {
-    flex-grow: 1;
-    background-color: white;
-    color: #1c1756;
-    border-radius: 4.2cqh;
-    padding: 4.2cqh 5cqh;
-    display: flex;
-    flex-direction: column;
-    gap: 2.1cqh;
-    font-size: 3.1cqh;
-    font-weight: 700;
-    line-height: 1.5;
-}
-
-.legal-box p {
-    margin: 0;
-}
-
-.legal-subtitle {
-    margin: 0;
-    font-family: "Luckiest Guy", sans-serif;
-    font-weight: 400;
-    font-size: 4.2cqh;
-    color: #521b7e;
-}
-
 .d-none {
-    display: none;
+    display: none !important;
 }
+
+/* End Utilities */

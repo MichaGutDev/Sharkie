@@ -1,0 +1,73 @@
+/* Page */
+
+.legal-screen {
+    background-color: #bdb9d1;
+    box-sizing: border-box;
+    padding: 5.8cqh 8.3cqh;
+    display: flex;
+    flex-direction: column;
+    gap: 2.9cqh;
+}
+
+/* End Page */
+
+/* Header */
+
+.legal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.legal-title {
+    margin: 0;
+    font-family: "Luckiest Guy", sans-serif;
+    font-weight: 400;
+    font-size: 8.3cqh;
+    text-shadow: 0.6cqh 0.6cqh 0 #521b7e;
+}
+
+.btn-back {
+    height: 9.2cqh;
+    padding: 0 3.8cqh;
+    border-width: 0.6cqh;
+    border-radius: 2.9cqh;
+    font-size: 3.8cqh;
+    background-color: #521b7e;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+/* End Header */
+
+/* Content Box */
+
+.legal-box {
+    flex-grow: 1;
+    background-color: white;
+    color: #1c1756;
+    border-radius: 4.2cqh;
+    padding: 4.2cqh 5cqh;
+    display: flex;
+    flex-direction: column;
+    gap: 2.1cqh;
+    font-size: 3.1cqh;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.legal-box p {
+    margin: 0;
+}
+
+.legal-subtitle {
+    margin: 0;
+    font-family: "Luckiest Guy", sans-serif;
+    font-weight: 400;
+    font-size: 4.2cqh;
+    color: #521b7e;
+}
+
+/* End Content Box */
