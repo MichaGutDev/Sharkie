@@ -127,7 +127,7 @@ canvas {
     cursor: pointer;
 }
 
-.btn-icon svg {
+.btn-icon img {
     width: 50%;
     height: 50%;
 }
@@ -308,7 +308,7 @@ canvas {
     align-items: center;
 }
 
-.key svg {
+.key img {
     width: 60%;
     height: 60%;
 }
