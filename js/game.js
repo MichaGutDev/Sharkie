@@ -80,6 +80,23 @@ function hideEndScreens() {
 }
 
 
+function toggleFullscreen() {
+    if (document.fullscreenElement) {
+        document.exitFullscreen();
+    } else {
+        document.documentElement.requestFullscreen();
+    }
+    document.activeElement.blur();
+}
+
+
+function hideUnsupportedFullscreen() {
+    if (!document.fullscreenEnabled) {
+        document.getElementById('fullscreenButton').classList.add('d-none');
+    }
+}
+
+
 function openHowTo() {
     const dialog = document.getElementById('howToDialog');
     dialog.showModal();
