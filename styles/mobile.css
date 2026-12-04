@@ -106,4 +106,49 @@
 
 /* Rotate Screen */
 
+.rotate-screen {
+    display: none;
+}
+
+.rotate-sharkie {
+    width: 220px;
+}
+
+.rotate-icon {
+    width: 120px;
+}
+
+.rotate-title {
+    margin: 0;
+    font-family: "Luckiest Guy", cursive;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.1;
+    color: #fceb21;
+}
+
+.rotate-text {
+    margin: 0;
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+@media (orientation: portrait) and (pointer: coarse) {
+    .rotate-screen {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 28px;
+        padding: 40px 32px;
+        background-color: #521b7e;
+        color: white;
+        text-align: center;
+    }
+}
+
 /* End Rotate Screen */
