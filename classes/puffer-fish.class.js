@@ -40,7 +40,7 @@ class PufferFish extends Enemy {
     ];
 
 
-    constructor() {
+    constructor(x, y) {
         super().loadImage('img/2.Enemy/1.Puffer fish (3 color options)/1.Swim/1.swim1.png');
         this.loadImages(this.IMAGES_MOVE);
         this.loadImages(this.IMAGES_TRANSITION);
@@ -48,8 +48,8 @@ class PufferFish extends Enemy {
         this.loadImages(this.IMAGES_DEAD);
         this.currentImage = Math.floor(Math.random() * this.IMAGES_MOVE.length);
 
-        this.x = 400 + Math.random() * (LEVEL_END_X - 800);
-        this.y = Math.random() * 400;
+        this.x = x;
+        this.y = y;
         this.speed = 0.15 + Math.random() * 0.25;
         this.animate();
     }

@@ -6,6 +6,9 @@ class JellyFish extends Enemy {
         right: 5,
         bottom: 20
     };
+    speedY = 0.5;
+    floatRange = 60;
+
     IMAGES_MOVE = [
         'img/2.Enemy/2 Jelly fish/Regular damage/Lila 1.png',
         'img/2.Enemy/2 Jelly fish/Regular damage/Lila 2.png',
@@ -20,27 +23,40 @@ class JellyFish extends Enemy {
         'img/2.Enemy/2 Jelly fish/Dead/Lila/L4.png'
     ];
 
-    constructor() {
+    constructor(x, y) {
         super().loadImage('img/2.Enemy/2 Jelly fish/Regular damage/Lila 1.png');
         this.loadImages(this.IMAGES_MOVE);
         this.loadImages(this.IMAGES_DEAD);
         this.currentImage = Math.floor(Math.random() * this.IMAGES_MOVE.length);
 
-        this.x = 400 + Math.random() * (LEVEL_END_X - 800);
-        this.y = Math.random() * 400;
+        this.x = x;
+        this.y = y;
+        this.startY = y;
         this.speed = 0.15 + Math.random() * 0.25;
         this.animate();
     }
 
     animate() {
         this.moveLeft();
-
+        this.floatUpDown();
         setStoppableInterval(() => {
             if (this.isDead()) {
                 this.playAnimationOnce(this.IMAGES_DEAD);
             } else {
                 this.playAnimation(this.IMAGES_MOVE);
-            }}
-            , 350);
+            }
+        }, 350);
+    }
+
+
+    floatUpDown() {
+        setStoppableInterval(() => {
+            if (!this.isDead()) {
+                this.y += this.speedY;
+                if (this.y > this.startY + this.floatRange || this.y < this.startY - this.floatRange) {
+                    this.speedY = -this.speedY;
+                }
+            }
+        }, 1000 / 60);
     }
 }

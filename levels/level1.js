@@ -58,15 +58,26 @@ function createPoisons(positions) {
     return poisons;
 }
 
+
+function createEnemies() {
+    return [
+        new JellyFish(850, 150),
+        new PufferFish(1250, 320),
+        new JellyFish(1450, 90),
+        new PufferFish(1950, 60),
+        new JellyFish(2050, 270),
+        new PufferFish(2150, 330),
+        new JellyFish(2900, 120),
+        new PufferFish(3100, 250),
+        new JellyFish(3250, 280),
+        new Endboss()
+    ];
+}
+
+
 function initLevel() {
     level1 = new Level(
-        [
-            new JellyFish(),
-            new JellyFish(),
-            new JellyFish(),
-            new PufferFish(),
-            new Endboss()
-        ],
+        createEnemies(),
         createLights(SECTIONS),
         createCoins(600).concat(createCoins(2500)),
         createPoisons([250, 900, 1250, 1600, 1950, 2250, 2850, 3200, 3500, 3750]),
