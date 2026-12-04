@@ -2,13 +2,26 @@ let canvas;
 let world;
 let keyboard = new Keyboard();
 let intervalIds = [];
+let gameImages = [];
+let isLoading = false;
 
-function init() {
+
+async function init() {
+    isLoading = true;
+    gameImages = [];
     canvas = document.getElementById('canvas');
     initLevel();
     world = new World(canvas, keyboard);
+    await waitForImages();
     playSound(SOUNDS.background);
     document.getElementById('touchControls').classList.remove('d-none');
+    isLoading = false;
+}
+
+
+function waitForImages() {
+    let loading = gameImages.map((img) => img.decode().catch(() => {}));
+    return Promise.all(loading);
 }
 
 
@@ -43,9 +56,12 @@ function stopGame() {
 }
 
 
-function startGame() {
+async function startGame() {
+    if (isLoading) {
+        return;
+    }
+    await init();
     document.getElementById('startScreen').classList.add('d-none');
-    init();
 }
 
 
@@ -62,9 +78,12 @@ function endGame(hasWon) {
 }
 
 
-function restartGame() {
+async function restartGame() {
+    if (isLoading) {
+        return;
+    }
+    await init();
     hideEndScreens();
-    init();
 }
 
 

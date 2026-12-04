@@ -3,7 +3,7 @@
 .start-screen {
     background-image:
         linear-gradient(rgba(28, 23, 86, 0.35), rgba(28, 23, 86, 0.35)),
-        url("../img/3. Background/Light/full.png");
+        url("../img/start-background.png");
     background-size: cover;
     background-position: center;
 }
@@ -87,7 +87,7 @@
 .game-over-screen {
     background-image:
         linear-gradient(rgba(28, 23, 86, 0.7), rgba(28, 23, 86, 0.7)),
-        url("../img/3. Background/Light/full.png");
+        url("../img/start-background.png");
     background-size: cover;
     background-position: center;
     background-color: #0b3a5c;
