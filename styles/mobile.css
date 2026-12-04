@@ -1,0 +1,109 @@
+/* Touch Controls */
+
+.touch-controls {
+    display: none;
+}
+
+.touch-arrows {
+    left: 4.2cqh;
+    bottom: 3.8cqh;
+    width: 35cqh;
+    height: 35cqh;
+    position: absolute;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 0.8cqh;
+}
+
+.touch-btn {
+    padding: 0;
+    border: 0.6cqh solid white;
+    border-radius: 2.9cqh;
+    background-color: rgba(128, 255, 224, 0.85);
+    color: #521b7e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.touch-btn img {
+    pointer-events: none;
+}
+
+.touch-arrows img {
+    width: 60%;
+    height: 60%;
+}
+
+.touch-up {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.touch-left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.touch-right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.touch-down {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.touch-actions {
+    right: 4.2cqh;
+    bottom: 3.8cqh;
+    gap: 2.1cqh;
+    position: absolute;
+    display: flex;
+    align-items: flex-end;
+}
+
+.touch-action {
+    width: 14.2cqh;
+    height: 14.2cqh;
+    border-radius: 50%;
+    font-family: "Luckiest Guy", cursive;
+    font-weight: 400;
+    font-size: 3.1cqh;
+}
+
+.touch-bubble {
+    margin-bottom: 8.3cqh;
+}
+
+.touch-poison {
+    flex-direction: column;
+    gap: 0.4cqh;
+    font-size: 2.7cqh;
+    background-color: #521b7e;
+    color: white;
+}
+
+.touch-poison img {
+    width: 3.8cqh;
+    height: 5cqh;
+    object-fit: contain;
+}
+
+@media (pointer: coarse) {
+    .touch-controls {
+        display: block;
+    }
+}
+
+/* End Touch Controls */
+
+/* Rotate Screen */
+
+/* End Rotate Screen */

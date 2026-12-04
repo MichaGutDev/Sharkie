@@ -8,6 +8,7 @@ function init() {
     initLevel();
     world = new World(canvas, keyboard);
     playSound(SOUNDS.background);
+    document.getElementById('touchControls').classList.remove('d-none');
 }
 
 
@@ -21,6 +22,10 @@ function setKey(event, isPressed) {
         case 'KeyD': keyboard.D = isPressed; break;
         case 'KeyF': keyboard.F = isPressed; break;
     }
+}
+
+function setTouchKey(key, isPressed) {
+    keyboard[key] = isPressed;
 }
 
 
@@ -53,6 +58,7 @@ function endGame(hasWon) {
         document.getElementById('gameOverScreen').classList.remove('d-none');
         playSound(SOUNDS.gameOver);
     }
+    document.getElementById('touchControls').classList.add('d-none');
 }
 
 
