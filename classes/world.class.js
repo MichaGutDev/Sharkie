@@ -76,8 +76,8 @@ class World {
                     enemy.die();
                     bubble.hasHit = true;
                 }
-                if (bubble.isPoisoned && enemy instanceof Endboss && enemy.hasAppeared && !enemy.isDead() && bubble.isColliding(enemy)) {
-                    enemy.hit(20);
+                if (enemy instanceof Endboss && enemy.hasAppeared && !enemy.isDead() && bubble.isColliding(enemy)) {
+                    enemy.hit(bubble.damage);
                     playSound(SOUNDS.orcaHurt);
                     bubble.hasHit = true;
                 }

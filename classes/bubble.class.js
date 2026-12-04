@@ -11,8 +11,10 @@ class Bubble extends MovableObject {
         super();
         if (isPoisoned) {
             this.loadImage('img/1.Sharkie/4.Attack/Bubble trap/Poisoned Bubble (for whale).png');
+            this.damage = 20;
         } else {
             this.loadImage('img/1.Sharkie/4.Attack/Bubble trap/Bubble.png');
+            this.damage = 5;
         }
         this.x = x;
         this.y = y;
