@@ -56,10 +56,16 @@
     font-size: 3.1cqh;
     font-weight: 700;
     line-height: 1.5;
+    min-height: 0;
+    overflow-y: auto;
 }
 
 .legal-box p {
     margin: 0;
+}
+
+.legal-box a {
+    color: #521b7e;
 }
 
 .legal-subtitle {
