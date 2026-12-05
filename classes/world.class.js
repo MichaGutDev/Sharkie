@@ -94,7 +94,7 @@ class World {
                 }
             });
         });
-        this.bubbles = this.bubbles.filter((bubble) => !bubble.hasHit);
+        this.bubbles = this.bubbles.filter((bubble) => !bubble.hasHit && bubble.y + bubble.height > 0);
     }
 
 
