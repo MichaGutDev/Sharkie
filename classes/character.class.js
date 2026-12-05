@@ -141,7 +141,6 @@ class Character extends MovableObject {
 
 
     animate() {
-        setStoppableInterval(() => this.moveCharacter(), 1000 / 60);
         this.animateImages();
     }
 
@@ -200,56 +199,56 @@ class Character extends MovableObject {
     }
 
 
-    moveCharacter() {
+    moveCharacter(factor) {
         if (this.isDead()) {
             return;
         }
-        this.moveHorizontal();
-        this.moveVertical();
-        this.sink();
-        this.rise();
-        this.updateCamera();
+        this.moveHorizontal(factor);
+        this.moveVertical(factor);
+        this.sink(factor);
+        this.rise(factor);
+        this.updateCamera(factor);
         this.checkKeyPress();
     }
 
 
-    moveHorizontal() {
+    moveHorizontal(factor) {
         if (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) {
-            this.x += this.speed;
+            this.x += this.speed * factor;
             this.otherDirection = false;
         }
 
         if (this.world.keyboard.LEFT && this.x > 0) {
-            this.x -= this.speed;
+            this.x -= this.speed * factor;
             this.otherDirection = true;
         }
     }
 
 
-    moveVertical() {
+    moveVertical(factor) {
         if (this.world.keyboard.UP && !this.isAtTop()) {
-            this.y -= this.speed;
+            this.y -= this.speed * factor;
         }
 
         if (this.world.keyboard.DOWN && !this.isAtBottom()) {
-            this.y += this.speed;
+            this.y += this.speed * factor;
         }
     }
 
 
-    updateCamera() {
+    updateCamera(factor) {
         let offset = 100;
         if (this.otherDirection && !this.world.isBossFight) {
             offset = 370;
         }
         let target = Math.max(-(WORLD_WIDTH - 720), Math.min(0, -this.x + offset));
-        this.world.camera_x += (target - this.world.camera_x) * 0.1;
+        this.world.camera_x += (target - this.world.camera_x) * 0.1 * factor;
     }
 
 
-    sink() {
+    sink(factor) {
         if (!this.isMoving() && !this.isAtBottom()) {
-            this.y += 0.5;
+            this.y += 0.5 * factor;
         }
     }
 
@@ -259,9 +258,9 @@ class Character extends MovableObject {
     }
 
 
-    rise() {
+    rise(factor) {
         if (this.y + this.height - this.offset.bottom > this.getBottomLimit()) {
-            this.y -= 0.5;
+            this.y -= 0.5 * factor;
         }
     }
 

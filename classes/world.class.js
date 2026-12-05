@@ -12,6 +12,7 @@ class World {
     lastBubble = 0;
     isBossFight = false;
     animationFrameId;
+    lastTime = 0;
 
 
     constructor(canvas, keyboard) {
@@ -204,10 +205,20 @@ class World {
     }
 
 
-    draw() {
+    draw(time) {
+        this.character.moveCharacter(this.getFactor(time));
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-        this.ctx.translate(this.camera_x, 0)
+        this.drawObjects();
+
+        this.drawStatusBars();
+
+        this.animationFrameId = requestAnimationFrame((time) => this.draw(time));
+    }
+
+
+    drawObjects() {
+        this.ctx.translate(this.camera_x, 0);
 
         this.addObjectsToMap(this.level.backgroundObjects);
         this.addObjectsToMap(this.level.coins);
@@ -219,14 +230,17 @@ class World {
         this.addObjectsToMap(this.bubbles);
 
         this.ctx.translate(-this.camera_x, 0);
+    }
 
-        this.drawStatusBars();
 
-        //draw() wird immer wieder aufgerufen
-        let self = this;
-        this.animationFrameId = requestAnimationFrame(function () {
-            self.draw();
-        });
+    getFactor(time) {
+        if (!this.lastTime || !time) {
+            this.lastTime = time;
+            return 1;
+        }
+        let factor = (time - this.lastTime) / (1000 / 60);
+        this.lastTime = time;
+        return Math.min(factor, 3);
     }
 
 
