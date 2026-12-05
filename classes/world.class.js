@@ -36,18 +36,28 @@ class World {
             if (this.character.isDead()) {
                 return;
             }
-            this.checkFinSlapHits();
-            this.checkCollisions();
-            this.checkBubble();
-            this.checkPoisonBubble();
-            this.checkBubbleHits();
-            this.checkCoinCollection();
-            this.checkPoisonCollection();
-            this.checkFinSlap();
-            this.checkInflate();
-            this.checkEndbossIntro();
-            this.checkEndbossAttack();
+            this.checkFights();
+            this.checkLevelEvents();
         }, 1000 / 60);
+    }
+
+
+    checkFights() {
+        this.checkFinSlapHits();
+        this.checkCollisions();
+        this.checkBubble();
+        this.checkPoisonBubble();
+        this.checkBubbleHits();
+        this.checkFinSlap();
+        this.checkInflate();
+    }
+
+
+    checkLevelEvents() {
+        this.checkCoinCollection();
+        this.checkPoisonCollection();
+        this.checkEndbossIntro();
+        this.checkEndbossAttack();
     }
 
 
