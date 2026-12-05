@@ -142,6 +142,9 @@ class World {
                 enemy.isInflated = true;
                 enemy.currentImage = 0;
             }
+            if (enemy instanceof PufferFish && enemy.isInflated) {
+                enemy.targetY = hitbox.y + hitbox.height / 2 - enemy.height / 2;
+            }
         });
     }
 

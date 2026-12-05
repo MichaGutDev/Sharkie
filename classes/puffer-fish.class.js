@@ -9,6 +9,8 @@ class PufferFish extends Enemy {
         bottom: 22
     };
     isInflated = false;
+    chaseSpeed = 1.5;
+    targetY = 0;
 
     IMAGES_MOVE = [
         'img/2.Enemy/1.Puffer fish (3 color options)/1.Swim/1.swim1.png',
@@ -62,6 +64,8 @@ class PufferFish extends Enemy {
             if (this.isDead() && !this.isAtBottom()) {
                 this.y += 0.5;
                 this.offset.bottom = 49; // dead image 3: fish sits in the upper part of the image
+            } else if (this.isInflated && !this.isDead()) {
+                this.moveToY(this.targetY, this.chaseSpeed);
             }
         }, 1000 / 60);
 

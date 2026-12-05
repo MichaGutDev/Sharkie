@@ -161,21 +161,10 @@ class Endboss extends Enemy {
         }
         if (this.isAttacking) {
             this.moveToX(this.targetX);
-            this.moveToY(this.targetY);
+            this.moveToY(this.targetY, this.speed);
         } else {
             this.moveToX(this.startX);
-            this.moveToY(this.startY);
-        }
-    }
-
-
-    moveToY(target) {
-        if (Math.abs(this.y - target) > this.speed) {
-            if (this.y < target) {
-                this.y += this.speed;
-            } else {
-                this.y -= this.speed;
-            }
+            this.moveToY(this.startY, this.speed);
         }
     }
 

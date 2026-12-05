@@ -76,6 +76,17 @@ class MovableObject extends DrawableObject {
         this.lastHit = Date.now();
     }
 
+    
+    moveToY(target, speed) {
+        if (Math.abs(this.y - target) > speed) {
+            if (this.y < target) {
+                this.y += speed;
+            } else {
+                this.y -= speed;
+            }
+        }
+    }
+
 
     isHurt() {
         return Date.now() - this.lastHit < 1000;
