@@ -1,3 +1,6 @@
+/**
+ * Runs the game. Checks all game rules and draws everything on the canvas.
+ */
 class World {
     character = new Character();
     level = level1;
@@ -15,6 +18,12 @@ class World {
     lastTime = 0;
 
 
+    /**
+     * Creates the world and starts the draw loop and the game rules.
+     *
+     * @param {HTMLCanvasElement} canvas - The game canvas.
+     * @param {Keyboard} keyboard - The keyboard state.
+     */
     constructor(canvas, keyboard) {
         this.ctx = canvas.getContext('2d');
         this.canvas = canvas;
@@ -25,11 +34,17 @@ class World {
     }
 
 
+    /**
+     * Gives Sharkie access to the world.
+     */
     setWorld() {
         this.character.world = this;
     }
 
 
+    /**
+     * Checks the game rules 60 times per second until Sharkie is dead.
+     */
     run() {
         setStoppableInterval(() => {
             this.checkGameEnd();
@@ -42,6 +57,9 @@ class World {
     }
 
 
+    /**
+     * Checks all attacks and collisions.
+     */
     checkFights() {
         this.checkFinSlapHits();
         this.checkCollisions();
@@ -53,6 +71,9 @@ class World {
     }
 
 
+    /**
+     * Checks the collecting and the intro and the attacks of the Orca.
+     */
     checkLevelEvents() {
         this.checkCoinCollection();
         this.checkPoisonCollection();
@@ -61,6 +82,9 @@ class World {
     }
 
 
+    /**
+     * Starts a bubble attack when D is pressed and the last bubble was long enough ago.
+     */
     checkBubble() {
         if (this.keyboard.D && !this.character.isShootingBubble && Date.now() - this.lastBubble > 600) {
             this.character.isShootingBubble = true;
@@ -69,6 +93,9 @@ class World {
     }
 
 
+    /**
+     * Starts a poison bubble attack when F is pressed and Sharkie has poison.
+     */
     checkPoisonBubble() {
         if (this.keyboard.F && !this.character.isShootingBubble && Date.now() - this.lastBubble > 600 && this.character.poisons > 0) {
             this.character.isShootingBubble = true;
@@ -80,6 +107,9 @@ class World {
     }
 
 
+    /**
+     * Lets normal bubbles kill jellyfish and all bubbles hurt the Orca. Removes bubbles that hit or left the screen.
+     */
     checkBubbleHits() {
         this.bubbles.forEach((bubble) => {
             this.level.enemies.forEach((enemy) => {
@@ -98,6 +128,9 @@ class World {
     }
 
 
+    /**
+     * Collects the coins Sharkie touches and updates the coin bar.
+     */
     checkCoinCollection() {
         this.level.coins.forEach((coin) => {
             if (!coin.isCollected && this.character.isColliding(coin)) {
@@ -110,6 +143,9 @@ class World {
     }
 
 
+    /**
+     * Collects the poison bottles Sharkie touches and updates the poison bar.
+     */
     checkPoisonCollection() {
         this.level.poisons.forEach((poison) => {
             if (!poison.isCollected && this.character.isColliding(poison)) {
@@ -122,6 +158,9 @@ class World {
     }
 
 
+    /**
+     * Starts a fin slap when the space key is pressed.
+     */
     checkFinSlap() {
         if (this.keyboard.SPACE && !this.character.isFinSlapping) {
             this.character.isFinSlapping = true;
@@ -130,6 +169,9 @@ class World {
     }
 
 
+    /**
+     * Kills the puffer fish inside the fin slap zone.
+     */
     checkFinSlapHits() {
         if (!this.character.isFinSlapping) {
             return;
@@ -145,6 +187,9 @@ class World {
     }
 
 
+    /**
+     * Inflates puffer fish when Sharkie comes close and lets them aim at Sharkie.
+     */
     checkInflate() {
         let hitbox = this.character.getHitbox();
 
@@ -160,6 +205,9 @@ class World {
     }
 
 
+    /**
+     * Lets the Orca appear when Sharkie comes close and starts the boss fight.
+     */
     checkEndbossIntro() {
         this.level.enemies.forEach((enemy) => {
             if (enemy instanceof Endboss && enemy.x - this.character.x < 300) {
@@ -170,6 +218,9 @@ class World {
     }
 
 
+    /**
+     * Starts an attack of the Orca towards Sharkie after the attack pause.
+     */
     checkEndbossAttack() {
         this.level.enemies.forEach((enemy) => {
             if (enemy instanceof Endboss && enemy.isIntroduced && !enemy.isDead() && !enemy.isAttacking && Date.now() - enemy.lastAttack > enemy.attackPause && enemy.x - this.character.x < 500) {
@@ -184,6 +235,9 @@ class World {
     }
 
 
+    /**
+     * Creates a bubble in front of Sharkie and plays its sound.
+     */
     createBubble() {
         let character = this.character;
         let x = character.x + 190;
@@ -200,6 +254,9 @@ class World {
     }
 
 
+    /**
+     * Hurts Sharkie when he touches an enemy. The bite of the Orca does more damage.
+     */
     checkCollisions() {
         this.level.enemies.forEach((enemy) => {
             if (!enemy.isDead() && this.character.isColliding(enemy) && !this.character.isHurt()) {
@@ -215,6 +272,11 @@ class World {
     }
 
 
+    /**
+     * Moves Sharkie, draws one frame and requests the next one.
+     *
+     * @param {number} [time] - Time from requestAnimationFrame in milliseconds.
+     */
     draw(time) {
         this.character.moveCharacter(this.getFactor(time));
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
@@ -227,6 +289,9 @@ class World {
     }
 
 
+    /**
+     * Draws all level objects, shifted by the camera.
+     */
     drawObjects() {
         this.ctx.translate(this.camera_x, 0);
 
@@ -243,6 +308,12 @@ class World {
     }
 
 
+    /**
+     * Returns how long the last frame took compared to 60 fps, at most 3.
+     *
+     * @param {number} [time] - Time from requestAnimationFrame in milliseconds.
+     * @returns {number} About 1 at 60 Hz and 0.5 at 120 Hz.
+     */
     getFactor(time) {
         if (!this.lastTime || !time) {
             this.lastTime = time;
@@ -254,6 +325,11 @@ class World {
     }
 
 
+    /**
+     * Draws all visible objects of a list.
+     *
+     * @param {DrawableObject[]} objects - Objects to draw.
+     */
     addObjectsToMap(objects) {
         objects.forEach(o => {
             if (this.isVisible(o)) {
@@ -263,11 +339,22 @@ class World {
     }
 
 
+    /**
+     * Checks whether an object is inside the camera view.
+     *
+     * @param {DrawableObject} mo - The object.
+     * @returns {boolean} True when at least a part of it is visible.
+     */
     isVisible(mo) {
         return mo.x + mo.width > -this.camera_x && mo.x < -this.camera_x + this.canvas.width;
     }
 
 
+    /**
+     * Draws one object, mirrored when it looks to the left.
+     *
+     * @param {DrawableObject} mo - The object to draw.
+     */
     addToMap(mo) {
         if (mo.otherDirection) {
             this.flipImage(mo);
@@ -279,6 +366,11 @@ class World {
     }
 
 
+    /**
+     * Mirrors the canvas, so the object is drawn looking to the left.
+     *
+     * @param {MovableObject} mo - The object to mirror.
+     */
     flipImage(mo) {
         this.ctx.save();
         this.ctx.translate(mo.width, 0);
@@ -287,12 +379,20 @@ class World {
     }
 
 
+    /**
+     * Undoes the mirroring after drawing.
+     *
+     * @param {MovableObject} mo - The mirrored object.
+     */
     flipImageBack(mo) {
         mo.x = mo.x * -1;
         this.ctx.restore();
     }
 
 
+    /**
+     * Draws the status bars at a fixed position.
+     */
     drawStatusBars() {
         this.addToMap(this.lifeBar);
         this.addToMap(this.coinBar);
@@ -300,6 +400,9 @@ class World {
     }
 
 
+    /**
+     * Ends the game when the death animation of Sharkie or of the Orca is done.
+     */
     checkGameEnd() {
         if (this.character.isDeathAnimationDone()) {
             endGame(false);

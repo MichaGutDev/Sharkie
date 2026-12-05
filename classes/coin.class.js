@@ -1,3 +1,8 @@
+/**
+ * Coin that Sharkie can collect.
+ *
+ * @extends MovableObject
+ */
 class Coin extends MovableObject {
 
     width = 30;
@@ -12,6 +17,12 @@ class Coin extends MovableObject {
     ];
 
 
+    /**
+     * Creates a coin and starts its animation.
+     *
+     * @param {number} x - X position.
+     * @param {number} y - Y position.
+     */
     constructor(x, y) {
         super().loadImage('img/4. Marcadores/1. Coins/1.png');
         this.loadImages(this.IMAGES_MOVE);
@@ -22,6 +33,9 @@ class Coin extends MovableObject {
     }
 
 
+    /**
+     * Plays the coin animation in a loop.
+     */
     animate() {
         setStoppableInterval(() => {
             this.playAnimation(this.IMAGES_MOVE);

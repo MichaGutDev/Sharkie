@@ -18,12 +18,20 @@ SOUNDS.snore.loop = true;
 SOUNDS.background.volume = 0.3;
 let isMuted = false;
 
+/**
+ * Plays a sound from the beginning.
+ *
+ * @param {HTMLAudioElement} sound - The sound to play.
+ */
 function playSound(sound) {
     sound.currentTime = 0;
     sound.play();
 }
 
 
+/**
+ * Stops all sounds and rewinds them.
+ */
 function stopAllSounds() {
     Object.values(SOUNDS).forEach(sound => {
         sound.pause();
@@ -32,6 +40,9 @@ function stopAllSounds() {
 }
 
 
+/**
+ * Mutes or unmutes all sounds according to isMuted.
+ */
 function applyMute() {
     Object.values(SOUNDS).forEach(sound => {
         sound.muted = isMuted;
@@ -39,6 +50,9 @@ function applyMute() {
 }
 
 
+/**
+ * Shows the matching sound icon and updates the button label for screen readers.
+ */
 function updateMuteButton() {
     document.getElementById('soundOnIcon').classList.toggle('d-none', isMuted);
     document.getElementById('soundOffIcon').classList.toggle('d-none', !isMuted);
@@ -50,6 +64,9 @@ function updateMuteButton() {
 }
 
 
+/**
+ * Switches the sound on or off, saves the setting in the local storage and removes the focus from the button.
+ */
 function toggleMute() {
     isMuted = !isMuted;
     localStorage.setItem('isMuted', isMuted);
@@ -59,6 +76,9 @@ function toggleMute() {
 }
 
 
+/**
+ * Loads the saved sound setting from the local storage.
+ */
 function loadMuteState() {
     isMuted = localStorage.getItem('isMuted') === 'true';
     applyMute();

@@ -6,6 +6,14 @@ const LEVEL_END_X = WORLD_WIDTH - 450;   // how far Sharkie can swim
 let level1;
 
 
+/**
+ * Returns the part for even or odd sections, so the background images alternate.
+ *
+ * @param {number} index - Index of the section.
+ * @param {string} evenPart - Part for even sections.
+ * @param {string} oddPart - Part for odd sections.
+ * @returns {string} The matching part.
+ */
 function getSectionPart(index, evenPart, oddPart) {
     if (index % 2 == 0) {
         return evenPart;
@@ -14,6 +22,12 @@ function getSectionPart(index, evenPart, oddPart) {
 }
 
 
+/**
+ * Creates the background layers for all sections.
+ *
+ * @param {number} sections - Number of sections.
+ * @returns {BackgroundObject[]} The background layers.
+ */
 function createBackground(sections) {
     let objects = [];
     for (let index = 0; index < sections; index++) {
@@ -26,6 +40,12 @@ function createBackground(sections) {
 }
 
 
+/**
+ * Creates one light layer per section.
+ *
+ * @param {number} sections - Number of sections.
+ * @returns {Light[]} The light layers.
+ */
 function createLights(sections) {
     let lights = [];
     for (let index = 0; index < sections; index++) {
@@ -36,6 +56,12 @@ function createLights(sections) {
 }
 
 
+/**
+ * Creates five coins in an arc.
+ *
+ * @param {number} startX - X position of the center of the arc.
+ * @returns {Coin[]} The coins.
+ */
 function createCoins(startX) {
     let coins = [];
     for (let index = 0; index < 5; index++) {
@@ -49,6 +75,12 @@ function createCoins(startX) {
 }
 
 
+/**
+ * Creates the poison bottles, alternately leaning to the left and to the right.
+ *
+ * @param {number[]} positions - X positions of the bottles.
+ * @returns {Poison[]} The poison bottles.
+ */
 function createPoisons(positions) {
     let poisons = [];
     positions.forEach((x, index) => {
@@ -59,6 +91,11 @@ function createPoisons(positions) {
 }
 
 
+/**
+ * Creates all enemies at fixed positions and the Orca.
+ *
+ * @returns {Enemy[]} The enemies.
+ */
 function createEnemies() {
     return [
         new JellyFish(850, 150),
@@ -75,6 +112,9 @@ function createEnemies() {
 }
 
 
+/**
+ * Creates level 1 with all its objects.
+ */
 function initLevel() {
     level1 = new Level(
         createEnemies(),

@@ -1,3 +1,8 @@
+/**
+ * Sharkie, the character the player controls.
+ *
+ * @extends MovableObject
+ */
 class Character extends MovableObject {
 
     width = 250;
@@ -124,6 +129,9 @@ class Character extends MovableObject {
     isShootingPoison = false;
 
 
+    /**
+     * Creates Sharkie and loads all his images.
+     */
     constructor() {
         super().loadImage('img/1.Sharkie/1.IDLE/1.png');
         this.loadImages(this.IMAGES_IDLE);
@@ -140,11 +148,17 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Starts the animations of Sharkie.
+     */
     animate() {
         this.animateImages();
     }
 
 
+    /**
+     * Shows the current animation and checks whether a one-time animation has finished.
+     */
     animateImages() {
         setStoppableInterval(() => {
             let animation = this.getAnimation();
@@ -160,11 +174,21 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Returns the animation for the current state of Sharkie.
+     *
+     * @returns {AnimationInfo} The animation to play.
+     */
     getAnimation() {
         return this.getStateAnimation() || this.getAttackAnimation() || this.getRestAnimation();
     }
 
 
+    /**
+     * Returns the animation when Sharkie is dead or hurt.
+     *
+     * @returns {AnimationInfo|undefined} The animation, or undefined if neither applies.
+     */
     getStateAnimation() {
         if (this.isDead()) {
             return { images: this.IMAGES_DEAD, speed: 120, once: true };
@@ -175,6 +199,11 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Returns the animation for a poison bubble, a bubble or a fin slap.
+     *
+     * @returns {AnimationInfo|undefined} The animation, or undefined if Sharkie does not attack.
+     */
     getAttackAnimation() {
         if (this.isShootingPoison) {
             return { images: this.IMAGES_POISON_BUBBLE_TRAP, speed: 120, once: true };
@@ -188,6 +217,11 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Returns the animation for swimming, sleeping or idling.
+     *
+     * @returns {AnimationInfo} The animation to play.
+     */
     getRestAnimation() {
         if (this.isMoving()) {
             return { images: this.IMAGES_SWIM, speed: 120 };
@@ -202,12 +236,22 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Checks whether an arrow key is pressed.
+     *
+     * @returns {boolean} True while Sharkie swims.
+     */
     isMoving() {
         let keyboard = this.world.keyboard;
         return keyboard.RIGHT || keyboard.LEFT || keyboard.UP || keyboard.DOWN;
     }
 
 
+    /**
+     * Moves Sharkie and the camera, scaled by the frame time.
+     *
+     * @param {number} factor - Frame time compared to 60 fps, see World.getFactor().
+     */
     moveCharacter(factor) {
         if (this.isDead()) {
             return;
@@ -221,6 +265,11 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Moves Sharkie to the left or to the right within the level.
+     *
+     * @param {number} factor - Frame time compared to 60 fps, see World.getFactor().
+     */
     moveHorizontal(factor) {
         if (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) {
             this.x += this.speed * factor;
@@ -234,6 +283,11 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Moves Sharkie up or down within the canvas.
+     *
+     * @param {number} factor - Frame time compared to 60 fps, see World.getFactor().
+     */
     moveVertical(factor) {
         if (this.world.keyboard.UP && !this.isAtTop()) {
             this.y -= this.speed * factor;
@@ -245,6 +299,11 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Moves the camera smoothly, so Sharkie keeps room in front of him.
+     *
+     * @param {number} factor - Frame time compared to 60 fps, see World.getFactor().
+     */
     updateCamera(factor) {
         let offset = 100;
         if (this.otherDirection && !this.world.isBossFight) {
@@ -255,6 +314,11 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Lets Sharkie sink slowly while no arrow key is pressed.
+     *
+     * @param {number} factor - Frame time compared to 60 fps, see World.getFactor().
+     */
     sink(factor) {
         if (!this.isMoving() && !this.isAtBottom()) {
             this.y += 0.5 * factor;
@@ -262,11 +326,21 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Checks whether the hitbox of Sharkie reaches the top of the canvas.
+     *
+     * @returns {boolean} True at the top.
+     */
     isAtTop() {
         return this.y + this.offset.top <= 0;
     }
 
 
+    /**
+     * Lifts Sharkie slowly while his hitbox is below the allowed bottom, e.g. after waking up.
+     *
+     * @param {number} factor - Frame time compared to 60 fps, see World.getFactor().
+     */
     rise(factor) {
         if (this.y + this.height - this.offset.bottom > this.getBottomLimit()) {
             this.y -= 0.5 * factor;
@@ -274,11 +348,21 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Checks whether Sharkie reaches the allowed bottom.
+     *
+     * @returns {boolean} True at the bottom.
+     */
     isAtBottom() {
         return this.y + this.height - this.offset.bottom >= this.getBottomLimit();
     }
 
 
+    /**
+     * Returns the lowest allowed position. Awake, Sharkie keeps room to sink into when he falls asleep.
+     *
+     * @returns {number} The bottom limit in pixels.
+     */
     getBottomLimit() {
         if (this.isAsleep) {
             return canvas.height;
@@ -287,11 +371,19 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Checks whether no key was pressed for 3 seconds.
+     *
+     * @returns {boolean} True when Sharkie falls asleep.
+     */
     isSleep() {
         return Date.now() - this.lastKeyPress > 3000;
     }
 
 
+    /**
+     * Switches to sleeping after the fall asleep animation and starts the snoring.
+     */
     checkSleepDone() {
         if (this.isSleep() && this.isAnimationDone && !this.isAsleep && !this.isDead()) {
             this.isAsleep = true;
@@ -302,6 +394,9 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Remembers the time of the last key press and wakes Sharkie up.
+     */
     checkKeyPress() {
         if (this.isMoving() || this.world.keyboard.SPACE || this.world.keyboard.D || this.world.keyboard.F) {
             this.lastKeyPress = Date.now();
@@ -310,6 +405,9 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Wakes Sharkie up, stops the snoring and resets his position.
+     */
     wakeUp() {
         if (this.isAsleep) {
             this.isAsleep = false;
@@ -321,6 +419,9 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Creates the bubble after the bubble animation and resets the attack.
+     */
     checkBubbleDone() {
         if (this.isShootingBubble && this.isAnimationDone && !this.isDead()) {
             this.isShootingBubble = false;
@@ -332,6 +433,9 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Resets the fin slap after its animation.
+     */
     checkFinSlapDone() {
         if (this.isFinSlapping && this.isAnimationDone && !this.isDead()) {
             this.isFinSlapping = false;
@@ -341,6 +445,11 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Returns the zone in front of Sharkie that the fin slap reaches.
+     *
+     * @returns {Box} The fin slap zone.
+     */
     getFinSlapZone() {
         let hitbox = this.getHitbox();
         hitbox.width += 40;
@@ -351,12 +460,18 @@ class Character extends MovableObject {
     }
 
 
+    /**
+     * Adds a coin and plays the coin sound.
+     */
     collectCoin() {
         this.coins += 1;
         playSound(SOUNDS.coin);
     }
 
 
+    /**
+     * Adds a poison bottle and plays the bottle sound.
+     */
     collectPoison() {
         this.poisons += 1;
         playSound(SOUNDS.bottle);

@@ -1,3 +1,8 @@
+/**
+ * Bubble that Sharkie shoots, normal or poisoned.
+ *
+ * @extends MovableObject
+ */
 class Bubble extends MovableObject {
 
     width = 30;
@@ -7,6 +12,14 @@ class Bubble extends MovableObject {
     hasHit = false;
 
 
+    /**
+     * Creates a bubble and lets it float.
+     *
+     * @param {number} x - Start x position.
+     * @param {number} y - Start y position.
+     * @param {boolean} otherDirection - Whether Sharkie looks to the left.
+     * @param {boolean} isPoisoned - Whether it is a poison bubble.
+     */
     constructor(x, y, otherDirection, isPoisoned) {
         super();
         this.setType(isPoisoned);
@@ -19,6 +32,11 @@ class Bubble extends MovableObject {
     }
 
 
+    /**
+     * Sets the image and the damage of a normal or a poison bubble.
+     *
+     * @param {boolean} isPoisoned - Whether it is a poison bubble.
+     */
     setType(isPoisoned) {
         this.isPoisoned = isPoisoned;
         if (isPoisoned) {
@@ -31,6 +49,9 @@ class Bubble extends MovableObject {
     }
 
 
+    /**
+     * Moves the bubble forward while it slows down and rises.
+     */
     float() {
         setStoppableInterval(() => {
             this.x += this.speedX;

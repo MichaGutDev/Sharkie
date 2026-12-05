@@ -1,3 +1,8 @@
+/**
+ * Status bar for life, coins or poison.
+ *
+ * @extends DrawableObject
+ */
 class StatusBar extends DrawableObject {
 
     IMAGES_LIFE = [
@@ -33,6 +38,13 @@ class StatusBar extends DrawableObject {
     percentage = 100;
 
 
+    /**
+     * Creates a status bar.
+     *
+     * @param {string} type - 'life', 'coin' or 'poison'.
+     * @param {number} y - Y position on the canvas.
+     * @param {number} percentage - Start value from 0 to 100.
+     */
     constructor(type, y, percentage) {
         super();
         this.IMAGES = this.getImages(type);
@@ -42,6 +54,11 @@ class StatusBar extends DrawableObject {
     }
 
 
+    /**
+     * Sets the value and shows the matching image.
+     *
+     * @param {number} percentage - Value from 0 to 100.
+     */
     setPercentage(percentage) {
         this.percentage = percentage;
         let path = this.IMAGES[this.resolveImageIndex()];
@@ -49,11 +66,22 @@ class StatusBar extends DrawableObject {
     }
 
 
+    /**
+     * Returns the image index for the current value.
+     *
+     * @returns {number} Index from 0 to 5.
+     */
     resolveImageIndex() {
         return Math.floor(this.percentage / 20);
     }
 
 
+    /**
+     * Returns the images for a type of status bar.
+     *
+     * @param {string} type - 'life', 'coin' or 'poison'.
+     * @returns {string[]} Paths of the images.
+     */
     getImages(type) {
         if (type == 'life') {
             return this.IMAGES_LIFE;

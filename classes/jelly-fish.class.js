@@ -1,3 +1,8 @@
+/**
+ * Jellyfish that floats up and down. Only bubbles can defeat it.
+ *
+ * @extends Enemy
+ */
 class JellyFish extends Enemy {
 
     offset = {
@@ -24,6 +29,12 @@ class JellyFish extends Enemy {
         'img/2.Enemy/2 Jelly fish/Dead/Lila/L4.png'
     ];
 
+    /**
+     * Creates a jellyfish and starts its movement.
+     *
+     * @param {number} x - Start x position.
+     * @param {number} y - Center of the up and down movement.
+     */
     constructor(x, y) {
         super().loadImage('img/2.Enemy/2 Jelly fish/Regular damage/Lila 1.png');
         this.loadImages(this.IMAGES_MOVE);
@@ -37,6 +48,9 @@ class JellyFish extends Enemy {
         this.animate();
     }
 
+    /**
+     * Starts the movement and the images of the jellyfish.
+     */
     animate() {
         this.moveLeft();
         this.floatUpDown();
@@ -50,6 +64,9 @@ class JellyFish extends Enemy {
     }
 
 
+    /**
+     * Moves the jellyfish up and down around its start position while it is alive.
+     */
     floatUpDown() {
         setStoppableInterval(() => {
             if (!this.isDead()) {

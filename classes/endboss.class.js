@@ -1,3 +1,8 @@
+/**
+ * The Orca. It appears at the end of the level, attacks Sharkie and has to be defeated to win.
+ *
+ * @extends Enemy
+ */
 class Endboss extends Enemy {
 
     width = 300;
@@ -74,6 +79,9 @@ class Endboss extends Enemy {
         'img/2.Enemy/3 Final Enemy/Dead/6.png'
     ];
 
+    /**
+     * Creates the Orca and loads all its images.
+     */
     constructor() {
         super().loadImage(this.IMAGES_INTRODUCE[0]);
         this.startX = this.x;
@@ -87,12 +95,18 @@ class Endboss extends Enemy {
     }
 
 
+    /**
+     * Starts the images and the movement of the Orca.
+     */
     animate() {
         this.animateImages();
         setStoppableInterval(() => this.moveEndboss(), 1000 / 60);
     }
 
 
+    /**
+     * Shows the current animation once the Orca has appeared.
+     */
     animateImages() {
         setStoppableInterval(() => {
             if (!this.hasAppeared) {
@@ -110,6 +124,11 @@ class Endboss extends Enemy {
     }
 
 
+    /**
+     * Returns the animation for the current state of the Orca.
+     *
+     * @returns {AnimationInfo} The animation to play.
+     */
     getAnimation() {
         if (this.isDead()) {
             return { images: this.IMAGES_DEAD, speed: 120, once: true };
@@ -127,6 +146,11 @@ class Endboss extends Enemy {
     }
 
 
+    /**
+     * Draws the Orca only after it has appeared.
+     *
+     * @param {CanvasRenderingContext2D} ctx - The canvas context.
+     */
     draw(ctx) {
         if (this.hasAppeared) {
             super.draw(ctx);
@@ -134,6 +158,9 @@ class Endboss extends Enemy {
     }
 
 
+    /**
+     * Ends the intro after its animation and plans the first attack.
+     */
     checkIntroDone() {
         if (!this.isIntroduced && this.isAnimationDone) {
             this.isIntroduced = true;
@@ -143,6 +170,9 @@ class Endboss extends Enemy {
     }
 
 
+    /**
+     * Ends an attack after its animation and plans the next one.
+     */
     checkAttackDone() {
         if (this.isAttacking && this.isAnimationDone) {
             this.isAttacking = false;
@@ -152,6 +182,9 @@ class Endboss extends Enemy {
     }
 
 
+    /**
+     * Moves the Orca towards Sharkie while attacking, otherwise back to its start position.
+     */
     moveEndboss() {
         if (!this.isIntroduced || this.isDead()) {
             return;
@@ -166,6 +199,11 @@ class Endboss extends Enemy {
     }
 
 
+    /**
+     * Moves the Orca one step left or right towards a target.
+     *
+     * @param {number} target - Target x position.
+     */
     moveToX(target) {
         if (Math.abs(this.x - target) > this.speed) {
             if (this.x < target) {

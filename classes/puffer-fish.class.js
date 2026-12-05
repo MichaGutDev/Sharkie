@@ -1,3 +1,8 @@
+/**
+ * Puffer fish that inflates and chases Sharkie when he comes close. Only the fin slap can defeat it.
+ *
+ * @extends Enemy
+ */
 class PufferFish extends Enemy {
 
     width = 100;
@@ -43,6 +48,12 @@ class PufferFish extends Enemy {
     ];
 
 
+    /**
+     * Creates a puffer fish and starts its movement.
+     *
+     * @param {number} x - Start x position.
+     * @param {number} y - Start y position.
+     */
     constructor(x, y) {
         super().loadImage('img/2.Enemy/1.Puffer fish (3 color options)/1.Swim/1.swim1.png');
         this.loadImages(this.IMAGES_MOVE);
@@ -58,6 +69,9 @@ class PufferFish extends Enemy {
     }
 
 
+    /**
+     * Starts the movement and the images of the puffer fish.
+     */
     animate() {
         this.moveLeft();
         this.moveFish();
@@ -65,6 +79,9 @@ class PufferFish extends Enemy {
     }
 
 
+    /**
+     * Lets a dead fish sink to the ground and an inflated fish chase Sharkie.
+     */
     moveFish() {
         setStoppableInterval(() => {
             if (this.isDead() && !this.isAtBottom()) {
@@ -77,6 +94,9 @@ class PufferFish extends Enemy {
     }
 
 
+    /**
+     * Shows the images for swimming, inflating, inflated swimming or dying.
+     */
     animateImages() {
         setStoppableInterval(() => {
             if (this.isDead()) {
@@ -94,6 +114,11 @@ class PufferFish extends Enemy {
     }
 
 
+    /**
+     * Returns the zone around the fish in which it inflates.
+     *
+     * @returns {Box} The inflate zone.
+     */
     getInflateZone() {
         let zone = this.getHitbox();
         zone.width += 300;
