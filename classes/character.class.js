@@ -165,12 +165,21 @@ class Character extends MovableObject {
 
 
     getAnimation() {
+        return this.getStateAnimation() || this.getAttackAnimation() || this.getRestAnimation();
+    }
+
+
+    getStateAnimation() {
         if (this.isDead()) {
             return { images: this.IMAGES_DEAD, speed: 120, once: true };
         }
         if (this.isHurt()) {
             return { images: this.IMAGES_HURT, speed: 120 };
         }
+    }
+
+
+    getAttackAnimation() {
         if (this.isShootingPoison) {
             return { images: this.IMAGES_POISON_BUBBLE_TRAP, speed: 120, once: true };
         }
@@ -180,6 +189,10 @@ class Character extends MovableObject {
         if (this.isFinSlapping) {
             return { images: this.IMAGES_FIN_SLAP, speed: 120, once: true };
         }
+    }
+
+
+    getRestAnimation() {
         if (this.isMoving()) {
             return { images: this.IMAGES_SWIM, speed: 120 };
         }
