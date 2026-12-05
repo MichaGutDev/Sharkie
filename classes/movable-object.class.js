@@ -49,11 +49,6 @@ class MovableObject extends DrawableObject {
     }
 
 
-    moveRight() {
-        console.log('Moving right');
-    }
-
-
     moveLeft() {
         setStoppableInterval(() => {
             if (!this.isDead()) {
@@ -76,7 +71,7 @@ class MovableObject extends DrawableObject {
         this.lastHit = Date.now();
     }
 
-    
+
     moveToY(target, speed) {
         if (Math.abs(this.y - target) > speed) {
             if (this.y < target) {
