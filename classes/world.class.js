@@ -232,8 +232,15 @@ class World {
 
     addObjectsToMap(objects) {
         objects.forEach(o => {
-            this.addToMap(o);
+            if (this.isVisible(o)) {
+                this.addToMap(o);
+            }
         });
+    }
+
+
+    isVisible(mo) {
+        return mo.x + mo.width > -this.camera_x && mo.x < -this.camera_x + this.canvas.width;
     }
 
 
