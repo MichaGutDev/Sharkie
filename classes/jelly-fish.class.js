@@ -8,6 +8,7 @@ class JellyFish extends Enemy {
     };
     speedY = 0.5;
     floatRange = 60;
+    damage = 10;
 
     IMAGES_MOVE = [
         'img/2.Enemy/2 Jelly fish/Regular damage/Lila 1.png',

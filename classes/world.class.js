@@ -192,7 +192,7 @@ class World {
     checkCollisions() {
         this.level.enemies.forEach((enemy) => {
             if (!enemy.isDead() && this.character.isColliding(enemy) && !this.character.isHurt()) {
-                let damage = 5;
+                let damage = enemy.damage;
                 if (enemy instanceof Endboss && enemy.isAttacking) {
                     damage = 25;
                 }

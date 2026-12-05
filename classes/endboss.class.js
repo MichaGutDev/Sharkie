@@ -11,6 +11,7 @@ class Endboss extends Enemy {
         bottom: 70
     };
     hasAppeared = false;
+    damage = 5;
     isIntroduced = false;
     isAttacking = false;
     lastAttack = 0;

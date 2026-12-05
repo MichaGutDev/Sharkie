@@ -11,6 +11,7 @@ class PufferFish extends Enemy {
     isInflated = false;
     chaseSpeed = 1.5;
     targetY = 0;
+    damage = 15;
 
     IMAGES_MOVE = [
         'img/2.Enemy/1.Puffer fish (3 color options)/1.Swim/1.swim1.png',
