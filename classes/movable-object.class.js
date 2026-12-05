@@ -33,6 +33,15 @@ class MovableObject extends DrawableObject {
     }
 
 
+    playFrame(animation) {
+        if (animation.once) {
+            this.playAnimationOnce(animation.images);
+        } else {
+            this.playAnimation(animation.images);
+        }
+    }
+
+
     checkAnimationChange(animation) {
         if (animation.images != this.currentAnimation) {
             this.currentImage = 0;

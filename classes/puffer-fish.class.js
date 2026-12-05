@@ -60,7 +60,12 @@ class PufferFish extends Enemy {
 
     animate() {
         this.moveLeft();
+        this.moveFish();
+        this.animateImages();
+    }
 
+
+    moveFish() {
         setStoppableInterval(() => {
             if (this.isDead() && !this.isAtBottom()) {
                 this.y += 0.5;
@@ -69,7 +74,10 @@ class PufferFish extends Enemy {
                 this.moveToY(this.targetY, this.chaseSpeed);
             }
         }, 1000 / 60);
+    }
 
+
+    animateImages() {
         setStoppableInterval(() => {
             if (this.isDead()) {
                 this.playAnimationOnce(this.IMAGES_DEAD);

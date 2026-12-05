@@ -101,11 +101,7 @@ class Endboss extends Enemy {
             let animation = this.getAnimation();
             this.checkAnimationChange(animation);
             if (Date.now() - this.lastFrameTime >= animation.speed) {
-                if (animation.once) {
-                    this.playAnimationOnce(animation.images);
-                } else {
-                    this.playAnimation(animation.images);
-                }
+                this.playFrame(animation);
                 this.checkIntroDone();
                 this.checkAttackDone();
                 this.lastFrameTime = Date.now();
