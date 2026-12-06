@@ -1,5 +1,6 @@
 /**
  * Image paths for all animations of Sharkie.
+ * Kept in their own file so that character.class.js stays within 400 lines.
  */
 const CHARACTER_IMAGES = {
     IDLE: [
