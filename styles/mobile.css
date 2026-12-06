@@ -5,7 +5,8 @@ body {
     overscroll-behavior: none;
 }
 
-.game {
+.game,
+.touch-controls {
     touch-action: none;
     -webkit-user-select: none;
     user-select: none;
@@ -17,25 +18,26 @@ body {
 /* Touch Controls */
 
 .touch-controls {
+    --unit: min(1dvh, 4.8px);
     display: none;
 }
 
 .touch-arrows {
-    left: 4.2cqh;
-    bottom: 3.8cqh;
-    width: 35cqh;
-    height: 35cqh;
-    position: absolute;
+    left: calc(4.2 * var(--unit));
+    bottom: calc(3.8 * var(--unit));
+    width: calc(35 * var(--unit));
+    height: calc(35 * var(--unit));
+    position: fixed;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
-    gap: 0.8cqh;
+    gap: calc(0.8 * var(--unit));
 }
 
 .touch-btn {
     padding: 0;
-    border: 0.6cqh solid white;
-    border-radius: 2.9cqh;
+    border: calc(0.6 * var(--unit)) solid white;
+    border-radius: calc(2.9 * var(--unit));
     background-color: rgba(128, 255, 224, 0.85);
     color: #521b7e;
     display: flex;
@@ -78,38 +80,38 @@ body {
 }
 
 .touch-actions {
-    right: 4.2cqh;
-    bottom: 3.8cqh;
-    gap: 2.1cqh;
-    position: absolute;
+    right: calc(4.2 * var(--unit));
+    bottom: calc(3.8 * var(--unit));
+    gap: calc(2.1 * var(--unit));
+    position: fixed;
     display: flex;
     align-items: flex-end;
 }
 
 .touch-action {
-    width: 14.2cqh;
-    height: 14.2cqh;
+    width: calc(14.2 * var(--unit));
+    height: calc(14.2 * var(--unit));
     border-radius: 50%;
     font-family: "Luckiest Guy", cursive;
     font-weight: 400;
-    font-size: 3.1cqh;
+    font-size: calc(3.1 * var(--unit));
 }
 
 .touch-bubble {
-    margin-bottom: 8.3cqh;
+    margin-bottom: calc(8.3 * var(--unit));
 }
 
 .touch-poison {
     flex-direction: column;
-    gap: 0.4cqh;
-    font-size: 2.7cqh;
+    gap: calc(0.4 * var(--unit));
+    font-size: calc(2.7 * var(--unit));
     background-color: #521b7e;
     color: white;
 }
 
 .touch-poison img {
-    width: 3.8cqh;
-    height: 5cqh;
+    width: calc(3.8 * var(--unit));
+    height: calc(5 * var(--unit));
     object-fit: contain;
 }
 
