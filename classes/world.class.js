@@ -9,7 +9,7 @@ class World extends WorldRenderer {
     canvas;
     ctx;
     keyboard;
-    camera_x = 0;
+    cameraX = 0;
     lifeBar = new StatusBar('life', 40, 100);
     coinBar = new StatusBar('coin', 80, 0);
     poisonBar = new StatusBar('poison', 0, 0);

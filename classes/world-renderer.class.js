@@ -27,8 +27,8 @@ class WorldRenderer {
      * Draws all level objects, shifted by the camera. The camera is rounded to whole pixels, so the sections join without a line.
      */
     drawObjects() {
-        let cameraX = Math.round(this.camera_x);
-        this.ctx.translate(cameraX, 0);
+        let roundedCameraX = Math.round(this.cameraX);
+        this.ctx.translate(roundedCameraX, 0);
 
         this.addObjectsToMap(this.level.backgroundObjects);
         this.addObjectsToMap(this.level.coins);
@@ -39,7 +39,7 @@ class WorldRenderer {
         this.addObjectsToMap(this.level.enemies);
         this.addObjectsToMap(this.bubbles);
 
-        this.ctx.translate(-cameraX, 0);
+        this.ctx.translate(-roundedCameraX, 0);
     }
 
 
@@ -81,7 +81,7 @@ class WorldRenderer {
      * @returns {boolean} True when at least a part of it is visible.
      */
     isVisible(mo) {
-        return mo.x + mo.width > -this.camera_x && mo.x < -this.camera_x + this.canvas.width;
+        return mo.x + mo.width > -this.cameraX && mo.x < -this.cameraX + this.canvas.width;
     }
 
 

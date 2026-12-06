@@ -179,7 +179,7 @@ class Character extends MovableObject {
      * @param {number} factor - Frame time compared to 60 fps, see World.getFactor().
      */
     moveHorizontal(factor) {
-        if (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) {
+        if (this.world.keyboard.RIGHT && this.x < this.world.level.levelEndX) {
             this.x += this.speed * factor;
             this.otherDirection = false;
         }
@@ -218,7 +218,7 @@ class Character extends MovableObject {
             offset = 370;
         }
         let target = Math.max(-(WORLD_WIDTH - 720), Math.min(0, -this.x + offset));
-        this.world.camera_x += (target - this.world.camera_x) * 0.1 * factor;
+        this.world.cameraX += (target - this.world.cameraX) * 0.1 * factor;
     }
 
 
