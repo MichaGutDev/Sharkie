@@ -64,17 +64,17 @@ canvas {
 }
 
 .btn-purple {
-    width: 50cqh;
+    width: max(140px, 50cqh);
     height: 12.5cqh;
-    font-size: 6.3cqh;
+    font-size: max(16px, 6.3cqh);
     background-color: #521b7e;
     color: white;
 }
 
 .btn-yellow {
-    width: 50cqh;
+    width: max(140px, 50cqh);
     height: 10.8cqh;
-    font-size: 5cqh;
+    font-size: max(16px, 5cqh);
     background-color: #fceb21;
     color: #1c1756;
 }
@@ -103,7 +103,7 @@ canvas {
 .btn-end {
     width: auto;
     height: 11.3cqh;
-    font-size: 4.6cqh;
+    font-size: max(16px, 4.6cqh);
     padding: 0 5cqh;
 }
 

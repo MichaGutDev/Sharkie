@@ -23,7 +23,7 @@
     margin: 0;
     font-family: "Luckiest Guy", sans-serif;
     font-weight: 400;
-    font-size: 8.3cqh;
+    font-size: max(16px, 8.3cqh);
     text-shadow: 0.6cqh 0.6cqh 0 #521b7e;
 }
 
@@ -32,7 +32,7 @@
     padding: 0 3.8cqh;
     border-width: 0.6cqh;
     border-radius: 2.9cqh;
-    font-size: 3.8cqh;
+    font-size: max(16px, 3.8cqh);
     background-color: #521b7e;
     color: white;
     text-decoration: none;
@@ -50,7 +50,7 @@
     color: #1c1756;
     border-radius: 4.2cqh;
     padding: 4.2cqh 5cqh;
-    font-size: 3.1cqh;
+    font-size: max(16px, 3.1cqh);
     font-weight: 700;
     line-height: 1.5;
     min-height: 0;
@@ -78,7 +78,7 @@
     margin: 0;
     font-family: "Luckiest Guy", sans-serif;
     font-weight: 400;
-    font-size: 4.2cqh;
+    font-size: max(16px, 4.2cqh);
     color: #521b7e;
 }
 

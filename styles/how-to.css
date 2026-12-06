@@ -14,8 +14,11 @@
 
 .how-to-content {
     width: 133.3cqh;
-    height: 88.3cqh;
+    max-height: 88.3cqh;
     box-sizing: border-box;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #521b7e transparent;
     padding: 5cqh 5.8cqh;
     border: 0.8cqh solid white;
     border-radius: 6.7cqh;
@@ -41,7 +44,7 @@
     margin: 0;
     font-family: "Luckiest Guy", cursive;
     font-weight: 400;
-    font-size: 7.1cqh;
+    font-size: max(16px, 7.1cqh);
     color: white;
     text-shadow: 0.6cqh 0.6cqh 0 #521b7e;
 }
@@ -67,8 +70,14 @@
     margin: 0;
     font-family: "Luckiest Guy", cursive;
     font-weight: 400;
-    font-size: 4.2cqh;
+    font-size: max(16px, 4.2cqh);
     color: #521b7e;
+}
+
+@container (max-height: 260px) {
+    .how-to-columns {
+        flex-direction: column;
+    }
 }
 
 /* End Columns */
@@ -84,19 +93,19 @@
 .how-to-keys {
     display: flex;
     gap: 0.8cqh;
-    width: 27.5cqh;
+    width: max(108px, 27.5cqh);
 }
 
 .key {
-    width: 6.3cqh;
-    height: 6.3cqh;
+    width: max(24px, 6.3cqh);
+    height: max(24px, 6.3cqh);
     box-sizing: border-box;
     border: 0.4cqh solid white;
     border-radius: 1.9cqh;
     background-color: #80ffe0;
     color: #521b7e;
     font-family: "Luckiest Guy", sans-serif;
-    font-size: 3.5cqh;
+    font-size: max(16px, 3.5cqh);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -108,12 +117,12 @@
 }
 
 .key-wide {
-    width: 25cqh;
-    font-size: 3.1cqh;
+    width: max(72px, 25cqh);
+    font-size: max(16px, 3.1cqh);
 }
 
 .how-to-label {
-    font-size: 3.3cqh;
+    font-size: max(16px, 3.3cqh);
     font-weight: 800;
 }
 
@@ -128,7 +137,7 @@
     padding: 0.8cqh 2.5cqh;
     border-radius: 2.9cqh;
     background-color: rgba(255, 255, 255, 0.45);
-    font-size: 3.1cqh;
+    font-size: max(16px, 3.1cqh);
     font-weight: 800;
 }
 
@@ -150,7 +159,7 @@
     border-radius: 3.3cqh;
     background-color: #521b7e;
     color: white;
-    font-size: 3.1cqh;
+    font-size: max(16px, 3.1cqh);
     font-weight: 800;
 }
 

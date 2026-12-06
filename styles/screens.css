@@ -30,7 +30,7 @@
     margin: 0;
     font-family: "Luckiest Guy", cursive;
     font-weight: 400;
-    font-size: 17.5cqh;
+    font-size: max(16px, 17.5cqh);
     line-height: 1;
     letter-spacing: 0.4cqh;
     color: #fceb21;
@@ -39,7 +39,7 @@
 
 .start-text {
     margin: 0 0 3.8cqh;
-    font-size: 3.8cqh;
+    font-size: max(16px, 3.8cqh);
     font-weight: 800;
     text-align: center;
     text-wrap: balance;
@@ -54,7 +54,7 @@
     border: none;
     background: none;
     font-family: inherit;
-    font-size: 2.9cqh;
+    font-size: max(16px, 2.9cqh);
     font-weight: 700;
     color: white;
     text-decoration: none;
@@ -63,6 +63,28 @@
 
 .legal-link:hover {
     color: #fceb21;
+}
+
+@container (max-height: 260px) {
+    .start-sharkie {
+        display: none;
+    }
+
+    .start-menu {
+        left: 5cqh;
+        right: 5cqh;
+        top: 4.2cqh;
+        width: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .start-title,
+    .start-text {
+        width: 100%;
+        text-align: center;
+    }
 }
 
 /* End Start Screen */
@@ -84,6 +106,8 @@
 
 .win-stats {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 1.7cqh;
 }
 
@@ -95,20 +119,20 @@
     display: flex;
     align-items: center;
     gap: 1.7cqh;
-    font-size: 3.3cqh;
+    font-size: max(16px, 3.3cqh);
     font-weight: 800;
     color: #1c1756;
 }
 
 .win-stat-coin {
-    width: 5cqh;
-    height: 5cqh;
+    width: 1.5em;
+    height: 1.5em;
     object-fit: contain;
 }
 
 .win-stat-bottle {
-    width: 4.2cqh;
-    height: 5.8cqh;
+    width: 1.25em;
+    height: 1.75em;
     object-fit: contain;
 }
 
@@ -152,7 +176,7 @@
 
 .game-over-text {
     margin: 0 0 2.1cqh;
-    font-size: 3.5cqh;
+    font-size: max(16px, 3.5cqh);
     font-weight: 800;
 }
 

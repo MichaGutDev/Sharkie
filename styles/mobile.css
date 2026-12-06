@@ -89,12 +89,12 @@ body {
 }
 
 .touch-action {
-    width: calc(14.2 * var(--unit));
-    height: calc(14.2 * var(--unit));
+    width: max(66px, calc(14.2 * var(--unit)));
+    height: max(66px, calc(14.2 * var(--unit)));
     border-radius: 50%;
     font-family: "Luckiest Guy", cursive;
     font-weight: 400;
-    font-size: calc(3.1 * var(--unit));
+    font-size: max(16px, calc(3.1 * var(--unit)));
 }
 
 .touch-bubble {
@@ -104,7 +104,7 @@ body {
 .touch-poison {
     flex-direction: column;
     gap: calc(0.4 * var(--unit));
-    font-size: calc(2.7 * var(--unit));
+    font-size: max(16px, calc(2.7 * var(--unit)));
     background-color: #521b7e;
     color: white;
 }
@@ -140,11 +140,11 @@ body {
 }
 
 .rotate-sharkie {
-    width: 220px;
+    width: min(220px, 25dvh);
 }
 
 .rotate-icon {
-    width: 120px;
+    width: min(120px, 12dvh);
 }
 
 .rotate-title {
