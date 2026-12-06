@@ -108,18 +108,6 @@ class MovableObject extends DrawableObject {
 
 
     /**
-     * Moves the object slowly to the left while it is alive.
-     */
-    moveLeft() {
-        setStoppableInterval(() => {
-            if (!this.isDead()) {
-                this.x -= this.speed;
-            }
-        }, 1000 / 60);
-    }
-
-
-    /**
      * Checks whether the hitbox of this object touches the hitbox of another object.
      *
      * @param {MovableObject} mo - The other object.

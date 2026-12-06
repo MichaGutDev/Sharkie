@@ -72,9 +72,10 @@ class World extends WorldRenderer {
 
 
     /**
-     * Checks the collecting and the intro and the attacks of the Orca.
+     * Checks the start of the enemies, the collecting and the intro and the attacks of the Orca.
      */
     checkLevelEvents() {
+        this.checkEnemyStart();
         this.checkCoinCollection();
         this.checkPoisonCollection();
         this.checkEndbossIntro();
@@ -197,6 +198,18 @@ class World extends WorldRenderer {
             }
             if (enemy instanceof PufferFish && enemy.isInflated) {
                 enemy.targetY = hitbox.y + hitbox.height / 2 - enemy.height / 2;
+            }
+        });
+    }
+
+
+    /**
+     * Lets enemies start swimming when Sharkie comes within one screen width of them.
+     */
+    checkEnemyStart() {
+        this.level.enemies.forEach((enemy) => {
+            if (enemy.x - this.character.x < this.canvas.width) {
+                enemy.isActive = true;
             }
         });
     }
