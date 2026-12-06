@@ -223,5 +223,22 @@ function closeOnBackdrop(event) {
 }
 
 
+/**
+ * Shows the legal notice over the start screen.
+ */
+function openLegal() {
+    document.getElementById('legalScreen').classList.remove('d-none');
+}
+
+
+/**
+ * Hides the legal notice and removes the focus from the button.
+ */
+function closeLegal() {
+    document.getElementById('legalScreen').classList.add('d-none');
+    document.activeElement.blur();
+}
+
+
 window.addEventListener('keydown', (event) => setKey(event, true));
 window.addEventListener('keyup', (event) => setKey(event, false));

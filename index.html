@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="./style.css">
     <link rel="stylesheet" href="./styles/screens.css">
     <link rel="stylesheet" href="./styles/how-to.css">
+    <link rel="stylesheet" href="./styles/legal.css">
     <link rel="stylesheet" href="./styles/mobile.css">
     <link rel="stylesheet" href="./styles/utilities.css">
     <title>Sharkie</title>
@@ -49,7 +50,7 @@
                     <button onclick="startGame()" class="btn btn-purple">START</button>
                     <button onclick="openHowTo()" class="btn btn-yellow">HOW TO PLAY</button>
                 </div>
-                <a class="legal-link" href="./impressum.html">Legal notice</a>
+                <button onclick="openLegal()" class="legal-link">Legal notice</button>
             </div>
             <div id="winScreen" class="screen win-screen d-none">
                 <h2 class="visually-hidden">You win!</h2>
@@ -87,6 +88,44 @@
                 <button onclick="toggleFullscreen()" id="fullscreenButton" class="btn-icon btn-fullscreen" aria-label="Fullscreen">
                     <img src="./img/icons/fullscreen.svg" alt="">
                 </button>
+            </div>
+            <div id="legalScreen" class="screen legal-screen d-none">
+                <div class="legal-header">
+                    <h2 class="legal-title">LEGAL NOTICE</h2>
+                    <button onclick="closeLegal()" class="btn btn-back">BACK</button>
+                </div>
+                <div class="legal-box">
+                    <div class="legal-content">
+                        <h3 class="legal-subtitle">Responsible for this site</h3>
+                        <p>
+                            Micha Gut<br>
+                            Bergmattstrasse 21<br>
+                            8915 Hausen am Albis<br>
+                            Switzerland<br>
+                            E-mail: <a href="mailto:micha.gut.dev@gmail.com">micha.gut.dev@gmail.com</a>
+                        </p>
+                        <h3 class="legal-subtitle">About this project</h3>
+                        <p>
+                            Sharkie is a learning project from the Developer Akademie. It is not a commercial product.
+                            Graphics provided by the Developer Akademie.
+                        </p>
+                        <p>
+                            Sounds: Pixabay<br>
+                            Fonts: Luckiest Guy and Nunito (SIL Open Font License)
+                        </p>
+                        <h3 class="legal-subtitle">Privacy</h3>
+                        <p>
+                            When you open this site, the hosting server automatically stores technical data such as
+                            your IP address, browser and time of access in its log files. This is needed to deliver the
+                            site securely.
+                        </p>
+                        <p>
+                            Sharkie uses no cookies, no tracking and no external services. Fonts are loaded locally.
+                            Only your sound setting (mute on or off) is saved in the local storage of your browser and
+                            never leaves your device.
+                        </p>
+                    </div>
+                </div>
             </div>
             <dialog onclick="closeOnBackdrop(event)" id="howToDialog" class="how-to-dialog">
                 <div class="how-to-content">

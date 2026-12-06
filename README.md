@@ -24,8 +24,7 @@ A 2D underwater game in the browser: swim through the sea as Sharkie, defeat jel
 
 ```
 sharkie/
-├── index.html        # Game page: canvas, screens, touch controls, how to play dialog
-├── impressum.html    # Legal notice
+├── index.html        # Game page: canvas, screens, legal notice, touch controls, how to play dialog
 ├── style.css         # Base styles and game wrapper
 ├── styles/           # CSS, one file per area (screens, dialog, mobile, ...)
 ├── js/               # Game start and end, controls, sounds
