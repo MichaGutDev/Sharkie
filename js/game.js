@@ -7,7 +7,7 @@ let isLoading = false;
 
 
 /**
- * Builds the level and the world, waits until all images are ready, then starts the music and shows the touch controls.
+ * Builds the level, resets the keys and builds the world, waits until all images are ready, then starts the music and shows the touch controls.
  *
  * @returns {Promise<void>} Resolves when the game is ready.
  */
@@ -16,6 +16,7 @@ async function init() {
     gameImages = [];
     canvas = document.getElementById('canvas');
     initLevel();
+    keyboard = new Keyboard();
     world = new World(canvas, keyboard);
     await waitForImages();
     playSound(SOUNDS.background);
@@ -98,6 +99,7 @@ async function startGame() {
     }
     await init();
     document.getElementById('startScreen').classList.add('d-none');
+    document.activeElement.blur();
 }
 
 
@@ -130,6 +132,7 @@ async function restartGame() {
     }
     await init();
     hideEndScreens();
+    document.activeElement.blur();
 }
 
 
@@ -139,6 +142,7 @@ async function restartGame() {
 function goHome() {
     hideEndScreens();
     document.getElementById('startScreen').classList.remove('d-none');
+    document.activeElement.blur();
 }
 
 

@@ -20,13 +20,13 @@ SOUNDS.background.volume = 0.3;
 let isMuted = false;
 
 /**
- * Plays a sound from the beginning.
+ * Plays a sound from the beginning. Ignores the error when the sound is stopped before it starts.
  *
  * @param {HTMLAudioElement} sound - The sound to play.
  */
 function playSound(sound) {
     sound.currentTime = 0;
-    sound.play();
+    sound.play().catch(() => {});
 }
 
 
