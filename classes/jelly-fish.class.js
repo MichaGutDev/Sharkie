@@ -49,6 +49,7 @@ class JellyFish extends Enemy {
         this.animate();
     }
 
+
     /**
      * Starts the movement and the images of the jellyfish.
      */

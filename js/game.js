@@ -54,6 +54,7 @@ function setKey(event, isPressed) {
     }
 }
 
+
 /**
  * Updates the keyboard state for a touch button.
  *

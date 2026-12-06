@@ -19,6 +19,7 @@ SOUNDS.snore.loop = true;
 SOUNDS.background.volume = 0.3;
 let isMuted = false;
 
+
 /**
  * Plays a sound from the beginning. Ignores the error when the sound is stopped before it starts.
  *
