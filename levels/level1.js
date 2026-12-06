@@ -44,13 +44,13 @@ function createBackground(sections) {
  * Creates one light layer per section.
  *
  * @param {number} sections - Number of sections.
- * @returns {Light[]} The light layers.
+ * @returns {BackgroundObject[]} The light layers.
  */
 function createLights(sections) {
     let lights = [];
     for (let index = 0; index < sections; index++) {
         let part = getSectionPart(index, '1', '2');
-        lights.push(new Light(`img/3. Background/Layers/1. Light/${part}.png`, index * SECTION_WIDTH));
+        lights.push(new BackgroundObject(`img/3. Background/Layers/1. Light/${part}.png`, index * SECTION_WIDTH));
     }
     return lights;
 }

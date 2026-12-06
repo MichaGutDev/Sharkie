@@ -13,7 +13,7 @@ class Level {
       * Creates a level.
       *
       * @param {Enemy[]} enemies - Enemies including the Orca.
-      * @param {Light[]} lights - Light rays.
+      * @param {BackgroundObject[]} lights - Light rays.
       * @param {Coin[]} coins - Coins.
       * @param {Poison[]} poisons - Poison bottles.
       * @param {BackgroundObject[]} backgroundObjects - Background layers.
