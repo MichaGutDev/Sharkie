@@ -1,12 +1,18 @@
-/* Game Area */
+/* Touch Behaviour */
+
+html,
+body {
+    overscroll-behavior: none;
+}
 
 .game {
+    touch-action: none;
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
 }
 
-/* End Game Area */
+/* End Touch Behaviour */
 
 /* Touch Controls */
 
