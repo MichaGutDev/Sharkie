@@ -14,7 +14,6 @@ class World extends WorldRenderer {
     coinBar = new StatusBar('coin', 80, 0);
     poisonBar = new StatusBar('poison', 0, 0);
     bubbles = [];
-    lastBubble = 0;
     isBossFight = false;
 
 
@@ -84,12 +83,11 @@ class World extends WorldRenderer {
 
 
     /**
-     * Starts a bubble attack when D is pressed and the last bubble was long enough ago.
+     * Starts a bubble attack when D is pressed and no other bubble attack is running.
      */
     checkBubble() {
-        if (this.keyboard.D && !this.character.isShootingBubble && Date.now() - this.lastBubble > 600) {
+        if (this.keyboard.D && !this.character.isShootingBubble) {
             this.character.isShootingBubble = true;
-            this.lastBubble = Date.now();
         }
     }
 
@@ -98,10 +96,9 @@ class World extends WorldRenderer {
      * Starts a poison bubble attack when F is pressed and Sharkie has poison.
      */
     checkPoisonBubble() {
-        if (this.keyboard.F && !this.character.isShootingBubble && Date.now() - this.lastBubble > 600 && this.character.poisons > 0) {
+        if (this.keyboard.F && !this.character.isShootingBubble && this.character.poisons > 0) {
             this.character.isShootingBubble = true;
             this.character.isShootingPoison = true;
-            this.lastBubble = Date.now();
             this.character.poisons -= 1;
             this.poisonBar.setPercentage(this.character.poisons * 10);
         }

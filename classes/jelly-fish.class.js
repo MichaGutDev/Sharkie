@@ -29,6 +29,7 @@ class JellyFish extends Enemy {
         'img/2.Enemy/2 Jelly fish/Dead/Lila/L4.png'
     ];
 
+
     /**
      * Creates a jellyfish and starts its movement.
      *

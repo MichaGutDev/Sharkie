@@ -359,12 +359,12 @@ class Character extends MovableObject {
      * @returns {Box} The fin slap zone.
      */
     getFinSlapZone() {
-        let hitbox = this.getHitbox();
-        hitbox.width += 40;
+        let zone = this.getHitbox();
+        zone.width += 40;
         if (this.otherDirection) {
-            hitbox.x -= 40;
+            zone.x -= 40;
         }
-        return hitbox;
+        return zone;
     }
 
 

@@ -4,7 +4,7 @@
  * @extends MovableObject
  */
 class Enemy extends MovableObject {
-    
+
     /**
      * Kills the enemy immediately, plays the death sound and starts its death animation from the first image.
      */

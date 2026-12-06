@@ -79,6 +79,7 @@ class Endboss extends Enemy {
         'img/2.Enemy/3 Final Enemy/Dead/6.png'
     ];
 
+
     /**
      * Creates the Orca and loads all its images.
      */
