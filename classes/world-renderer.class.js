@@ -125,11 +125,14 @@ class WorldRenderer {
 
 
     /**
-     * Draws the status bars at a fixed position.
+     * Draws the status bars at a fixed position. The bar of the Orca only appears during the boss fight.
      */
     drawStatusBars() {
         this.addToMap(this.lifeBar);
         this.addToMap(this.coinBar);
         this.addToMap(this.poisonBar);
+        if (this.isBossFight) {
+            this.addToMap(this.orcaBar);
+        }
     }
 }

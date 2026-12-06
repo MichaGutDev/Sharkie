@@ -1,5 +1,5 @@
 /**
- * Status bar for life, coins or poison.
+ * Status bar for life, coins, poison or the energy of the Orca.
  *
  * @extends DrawableObject
  */
@@ -32,7 +32,15 @@ class StatusBar extends DrawableObject {
         'img/4. Marcadores/orange/poisoned bubbles/100Bubbles.png'
     ];
 
-    x = 10;
+    IMAGES_ORCA = [
+        'img/4. Marcadores/purple/Orca/0Orca.png',
+        'img/4. Marcadores/purple/Orca/20Orca.png',
+        'img/4. Marcadores/purple/Orca/40Orca.png',
+        'img/4. Marcadores/purple/Orca/60Orca.png',
+        'img/4. Marcadores/purple/Orca/80Orca.png',
+        'img/4. Marcadores/purple/Orca/100Orca.png'
+    ];
+
     width = 200;
     height = this.width * 0.266;
     percentage = 100;
@@ -41,15 +49,17 @@ class StatusBar extends DrawableObject {
     /**
      * Creates a status bar.
      *
-     * @param {string} type - 'life', 'coin' or 'poison'.
+     * @param {string} type - 'life', 'coin', 'poison' or 'orca'.
      * @param {number} y - Y position on the canvas.
      * @param {number} percentage - Start value from 0 to 100.
+     * @param {number} [x=10] - X position on the canvas.
      */
-    constructor(type, y, percentage) {
+    constructor(type, y, percentage, x = 10) {
         super();
         this.IMAGES = this.getImages(type);
         this.loadImages(this.IMAGES);
         this.y = y;
+        this.x = x;
         this.setPercentage(percentage);
     }
 
@@ -79,7 +89,7 @@ class StatusBar extends DrawableObject {
     /**
      * Returns the images for a type of status bar.
      *
-     * @param {string} type - 'life', 'coin' or 'poison'.
+     * @param {string} type - 'life', 'coin', 'poison' or 'orca'.
      * @returns {string[]} Paths of the images.
      */
     getImages(type) {
@@ -91,6 +101,9 @@ class StatusBar extends DrawableObject {
         }
         if (type == 'poison') {
             return this.IMAGES_POISON;
+        }
+        if (type == 'orca') {
+            return this.IMAGES_ORCA;
         }
     }
 }

@@ -13,6 +13,7 @@ class World extends WorldRenderer {
     lifeBar = new StatusBar('life', 40, 100);
     coinBar = new StatusBar('coin', 80, 0);
     poisonBar = new StatusBar('poison', 0, 0);
+    orcaBar = new StatusBar('orca', 0, 100, 260);
     bubbles = [];
     isBossFight = false;
 
@@ -117,13 +118,25 @@ class World extends WorldRenderer {
                     bubble.hasHit = true;
                 }
                 if (enemy instanceof Endboss && enemy.hasAppeared && !enemy.isDead() && bubble.isColliding(enemy)) {
-                    enemy.hit(bubble.damage);
-                    playSound(SOUNDS.orcaHurt);
-                    bubble.hasHit = true;
+                    this.hitOrca(bubble, enemy);
                 }
             });
         });
         this.bubbles = this.bubbles.filter((bubble) => !bubble.hasHit && bubble.y + bubble.height > 0);
+    }
+
+
+    /**
+     * Hurts the Orca with a bubble and updates his status bar.
+     *
+     * @param {Bubble} bubble - The bubble that hit the Orca.
+     * @param {Endboss} enemy - The Orca.
+     */
+    hitOrca(bubble, enemy) {
+        enemy.hit(bubble.damage);
+        this.orcaBar.setPercentage(enemy.energy);
+        playSound(SOUNDS.orcaHurt);
+        bubble.hasHit = true;
     }
 
 
