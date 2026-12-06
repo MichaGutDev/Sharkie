@@ -77,12 +77,12 @@ class StatusBar extends DrawableObject {
 
 
     /**
-     * Returns the image index for the current value.
+     * Returns the image index for the current value, rounded up so that the bar is only empty at 0.
      *
      * @returns {number} Index from 0 to 5.
      */
     resolveImageIndex() {
-        return Math.floor(this.percentage / 20);
+        return Math.ceil(this.percentage / 20);
     }
 
 
