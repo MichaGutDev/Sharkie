@@ -26,13 +26,13 @@ async function init() {
 
 
 /**
- * Waits until every image of the game is decoded. Broken images are ignored, so the game cannot hang.
+ * Waits until every image of the game is decoded or has failed, so a broken image cannot stop the start.
  *
- * @returns {Promise<void[]>} Resolves when all images are ready.
+ * @returns {Promise<PromiseSettledResult[]>} Resolves when all images are settled.
  */
 function waitForImages() {
-    let loading = gameImages.map((img) => img.decode().catch(() => {}));
-    return Promise.all(loading);
+    let loading = gameImages.map((img) => img.decode());
+    return Promise.allSettled(loading);
 }
 
 

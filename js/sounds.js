@@ -21,13 +21,33 @@ let isMuted = false;
 
 
 /**
- * Plays a sound from the beginning. Ignores the error when the sound is stopped before it starts.
+ * Plays a sound from the beginning and remembers its start, so stopSound() can wait for it.
  *
  * @param {HTMLAudioElement} sound - The sound to play.
  */
 function playSound(sound) {
     sound.currentTime = 0;
-    sound.play().catch(() => {});
+    sound.playPromise = sound.play();
+}
+
+
+/**
+ * Stops a sound and rewinds it. Waits until the sound has started, because pausing a sound while it starts interrupts play().
+ * Does not stop the sound if it was played again in the meantime.
+ *
+ * @param {HTMLAudioElement} sound - The sound to stop.
+ */
+function stopSound(sound) {
+    let start = sound.playPromise;
+    sound.playPromise = null;
+    if (start) {
+        start.then(() => {
+            if (!sound.playPromise) {
+                sound.pause();
+                sound.currentTime = 0;
+            }
+        });
+    }
 }
 
 
@@ -35,10 +55,7 @@ function playSound(sound) {
  * Stops all sounds and rewinds them.
  */
 function stopAllSounds() {
-    Object.values(SOUNDS).forEach(sound => {
-        sound.pause();
-        sound.currentTime = 0;
-    });
+    Object.values(SOUNDS).forEach(stopSound);
 }
 
 

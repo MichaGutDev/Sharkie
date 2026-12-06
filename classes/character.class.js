@@ -319,7 +319,7 @@ class Character extends MovableObject {
     wakeUp() {
         if (this.isAsleep) {
             this.isAsleep = false;
-            SOUNDS.snore.pause();
+            stopSound(SOUNDS.snore);
             this.y += this.SLEEP_SPACE; // idle image starts where the sleeping image was, then rise() lifts him
             this.offset.top -= this.SLEEP_SPACE;
             this.offset.bottom += this.SLEEP_SPACE;
