@@ -111,6 +111,7 @@ async function startGame() {
 function endGame(hasWon) {
     stopGame();
     if (hasWon) {
+        showScore();
         document.getElementById('winScreen').classList.remove('d-none');
         playSound(SOUNDS.victory);
     } else {
@@ -118,6 +119,19 @@ function endGame(hasWon) {
         playSound(SOUNDS.gameOver);
     }
     document.getElementById('touchControls').classList.add('d-none');
+}
+
+
+/**
+ * Shows the collected coins and the poison bottles left on the win screen.
+ */
+function showScore() {
+    let coins = world.character.coins;
+    let totalCoins = coins + world.level.coins.length;
+    let poisons = world.character.poisons;
+    let bottles = poisons == 1 ? 'bottle' : 'bottles';
+    document.getElementById('coinScore').textContent = `${coins} / ${totalCoins} coins`;
+    document.getElementById('poisonScore').textContent = `${poisons} ${bottles} left`;
 }
 
 

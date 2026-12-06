@@ -70,9 +70,41 @@
     background-position: center;
     background-color: #bdb9d1;
     display: flex;
+    flex-direction: column;
     justify-content: flex-end;
     align-items: flex-end;
+    gap: 2.5cqh;
     padding: 5.4cqh 5.8cqh;
+}
+
+.win-stats {
+    display: flex;
+    gap: 1.7cqh;
+}
+
+.win-stat {
+    margin: 0;
+    padding: 1.3cqh 2.9cqh 1.3cqh 1.7cqh;
+    border-radius: 999px;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    gap: 1.7cqh;
+    font-size: 3.3cqh;
+    font-weight: 800;
+    color: #1c1756;
+}
+
+.win-stat-coin {
+    width: 5cqh;
+    height: 5cqh;
+    object-fit: contain;
+}
+
+.win-stat-bottle {
+    width: 4.2cqh;
+    height: 5.8cqh;
+    object-fit: contain;
 }
 
 .win-buttons {
