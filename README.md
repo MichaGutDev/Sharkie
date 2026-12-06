@@ -11,9 +11,9 @@ A 2D underwater game in the browser: swim through the sea as Sharkie, defeat jel
 
 - Side-scrolling level with a camera that follows Sharkie
 - Three attacks: bubble (D) against jellyfish, fin slap (Space) against puffer fish, poison bubble (F) against the Orca
-- Enemies with their own behaviour: jellyfish float up and down, puffer fish inflate and chase Sharkie when he comes close
-- Boss fight: the Orca appears at the end of the level, attacks Sharkie and has to be hit with bubbles to win
-- Coins and poison bottles to collect, shown in three status bars
+- Enemies with their own behaviour: they start swimming when Sharkie comes close, jellyfish float up and down, puffer fish inflate and attack faster
+- Boss fight: the Orca appears at the end of the level, attacks Sharkie and has to be hit with bubbles to win, his energy is shown in his own status bar
+- Coins and poison bottles to collect, shown in status bars and as a result on the win screen
 - Sharkie falls asleep after a few seconds without input
 - Background music and sound effects, mute setting saved in the local storage
 - Start, win and game over screens, "How to play" dialog and legal notice
