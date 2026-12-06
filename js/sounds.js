@@ -9,6 +9,7 @@ const SOUNDS = {
     snore: new Audio('./audio/snore.mp3'),
     orcaHurt: new Audio('./audio/orca-hurt.mp3'),
     orcaBite: new Audio('./audio/orca-bite.mp3'),
+    enemyDie: new Audio('./audio/enemy-die.mp3'),
     victory: new Audio('./audio/victory.mp3'),
     gameOver: new Audio('./audio/game-over.mp3')
 };
