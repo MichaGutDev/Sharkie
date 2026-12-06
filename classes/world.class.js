@@ -193,8 +193,7 @@ class World extends WorldRenderer {
 
         this.level.enemies.forEach((enemy) => {
             if (enemy instanceof PufferFish && !enemy.isDead() && this.character.isOverlapping(hitbox, enemy.getInflateZone()) && !enemy.isInflated) {
-                enemy.isInflated = true;
-                enemy.currentImage = 0;
+                enemy.inflate();
             }
             if (enemy instanceof PufferFish && enemy.isInflated) {
                 enemy.targetY = hitbox.y + hitbox.height / 2 - enemy.height / 2;

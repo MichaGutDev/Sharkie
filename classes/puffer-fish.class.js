@@ -70,6 +70,16 @@ class PufferFish extends Enemy {
 
 
     /**
+     * Inflates the fish and lets it attack faster.
+     */
+    inflate() {
+        this.isInflated = true;
+        this.currentImage = 0;
+        this.speed = this.chaseSpeed;
+    }
+
+
+    /**
      * Starts the movement and the images of the puffer fish.
      */
     animate() {
