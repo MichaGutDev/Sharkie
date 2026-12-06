@@ -6,8 +6,8 @@
 class Endboss extends Enemy {
 
     width = 300;
-    height = this.width * 1.168;   // keep image ratio (1041 x 1216)
-    x = WORLD_WIDTH - 370;   // visible at the end of the level
+    height = this.width * 1.168;
+    x = WORLD_WIDTH - 370;
     y = 0;
     offset = {
         top: 140,

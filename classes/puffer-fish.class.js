@@ -6,7 +6,7 @@
 class PufferFish extends Enemy {
 
     width = 100;
-    height = this.width * 0.822;   // keep image ratio (241 x 198)
+    height = this.width * 0.822;
     offset = {
         top: 8,
         left: 5,
@@ -90,13 +90,13 @@ class PufferFish extends Enemy {
 
 
     /**
-     * Lets a dead fish sink to the ground and an inflated fish chase Sharkie.
+     * Lets a dead fish sink to the ground and an inflated fish chase Sharkie. The dead fish sits in the upper part of its image, so the bottom offset grows.
      */
     moveFish() {
         setStoppableInterval(() => {
             if (this.isDead() && !this.isAtBottom()) {
                 this.y += 0.5;
-                this.offset.bottom = 49; // dead image 3: fish sits in the upper part of the image
+                this.offset.bottom = 49;
             } else if (this.isInflated && !this.isDead()) {
                 this.moveToY(this.targetY, this.chaseSpeed);
             }
@@ -105,7 +105,7 @@ class PufferFish extends Enemy {
 
 
     /**
-     * Shows the images for swimming, inflating, inflated swimming or dying.
+     * Shows the images for swimming, inflating, inflated swimming or dying. The inflated fish fills almost the whole image, so its offsets shrink.
      */
     animateImages() {
         setStoppableInterval(() => {
@@ -115,7 +115,7 @@ class PufferFish extends Enemy {
                 this.playAnimationOnce(this.IMAGES_TRANSITION);
             } else if (this.isInflated === true && this.isAnimationDone) {
                 this.playAnimation(this.IMAGES_BUBBLESWIM);
-                this.offset.bottom = 1; // inflated fish fills almost the whole image
+                this.offset.bottom = 1;
                 this.offset.top = 0;
             } else {
                 this.playAnimation(this.IMAGES_MOVE);

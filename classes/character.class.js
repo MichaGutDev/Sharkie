@@ -31,7 +31,7 @@ class Character extends MovableObject {
     isFinSlapping = false;
     lastKeyPress = Date.now();
     isAsleep = false;
-    SLEEP_SPACE = 35; // Long Idle sinks Sharkie 35 px in the image
+    SLEEP_SPACE = 35;
     coins = 0;
     poisons = 0;
     isShootingPoison = false;
@@ -275,7 +275,7 @@ class Character extends MovableObject {
         if (this.isAsleep) {
             return canvas.height;
         }
-        return canvas.height - this.SLEEP_SPACE; // awake: keep room to sink into when falling asleep
+        return canvas.height - this.SLEEP_SPACE;
     }
 
 
@@ -314,13 +314,13 @@ class Character extends MovableObject {
 
 
     /**
-     * Wakes Sharkie up, stops the snoring and resets his position.
+     * Wakes Sharkie up, stops the snoring and resets his position. The idle image starts where the sleeping image was, then rise() lifts him.
      */
     wakeUp() {
         if (this.isAsleep) {
             this.isAsleep = false;
             stopSound(SOUNDS.snore);
-            this.y += this.SLEEP_SPACE; // idle image starts where the sleeping image was, then rise() lifts him
+            this.y += this.SLEEP_SPACE;
             this.offset.top -= this.SLEEP_SPACE;
             this.offset.bottom += this.SLEEP_SPACE;
         }
