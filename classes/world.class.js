@@ -182,10 +182,10 @@ class World extends WorldRenderer {
 
 
     /**
-     * Kills the puffer fish inside the fin slap zone.
+     * Kills the puffer fish inside the fin slap zone while the fin is stretched out.
      */
     checkFinSlapHits() {
-        if (!this.character.isFinSlapping) {
+        if (!this.character.isFinSlapping || !this.character.isFinOut()) {
             return;
         }
 

@@ -369,6 +369,17 @@ class Character extends MovableObject {
 
 
     /**
+     * Checks if the fin is stretched out. Only the images 5 to 7 of the fin slap show it.
+     *
+     * @returns {boolean} True while the fin is out.
+     */
+    isFinOut() {
+        let finOutImages = this.IMAGES_FIN_SLAP.slice(2, 5);
+        return finOutImages.some((path) => this.img === this.imageCache[path]);
+    }
+
+
+    /**
      * Adds a coin and plays the coin sound.
      */
     collectCoin() {
