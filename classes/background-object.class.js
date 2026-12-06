@@ -4,7 +4,6 @@
  * @extends MovableObject
  */
 class BackgroundObject extends MovableObject {
-    y = 0;
     width = 720;
     height = 480;
 
@@ -14,9 +13,11 @@ class BackgroundObject extends MovableObject {
      *
      * @param {string} imagePath - Path of the image.
      * @param {number} x - X position of the section.
+     * @param {number} [y=0] - Y position, 0 for all layers of the level.
      */
-    constructor(imagePath, x) {
+    constructor(imagePath, x, y = 0) {
         super().loadImage(imagePath);
         this.x = x;
+        this.y = y;
     }
 }
