@@ -123,6 +123,16 @@ body {
 
 /* End Touch Controls */
 
+/* Fullscreen Button */
+
+@media (max-width: 720px), (max-height: 480px) {
+    .btn-fullscreen {
+        display: none;
+    }
+}
+
+/* End Fullscreen Button */
+
 /* Rotate Screen */
 
 .rotate-screen {
