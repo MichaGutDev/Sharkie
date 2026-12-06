@@ -92,23 +92,40 @@ function createPoisons(positions) {
 
 
 /**
+ * Creates jellyfish at fixed positions.
+ *
+ * @param {number[][]} positions - X and y position of each jellyfish.
+ * @returns {JellyFish[]} The jellyfish.
+ */
+function createJellyFish(positions) {
+    return positions.map(([x, y]) => new JellyFish(x, y));
+}
+
+
+/**
+ * Creates puffer fish at fixed positions.
+ *
+ * @param {number[][]} positions - X and y position of each puffer fish.
+ * @returns {PufferFish[]} The puffer fish.
+ */
+function createPufferFish(positions) {
+    return positions.map(([x, y]) => new PufferFish(x, y));
+}
+
+
+/**
  * Creates all enemies at fixed positions and the Orca.
  *
  * @returns {Enemy[]} The enemies.
  */
 function createEnemies() {
-    return [
-        new JellyFish(850, 150),
-        new PufferFish(1250, 320),
-        new JellyFish(1450, 90),
-        new PufferFish(1950, 60),
-        new JellyFish(2050, 270),
-        new PufferFish(2150, 330),
-        new JellyFish(2900, 120),
-        new PufferFish(3100, 250),
-        new JellyFish(3250, 280),
-        new Endboss()
-    ];
+    let jellyFish = createJellyFish([
+        [850, 150], [1450, 90], [2050, 270], [2500, 90], [2900, 120], [3250, 280], [3450, 120]
+    ]);
+    let pufferFish = createPufferFish([
+        [1250, 320], [1950, 60], [2150, 330], [2550, 320], [3100, 250], [3500, 300]
+    ]);
+    return jellyFish.concat(pufferFish, [new Endboss()]);
 }
 
 
