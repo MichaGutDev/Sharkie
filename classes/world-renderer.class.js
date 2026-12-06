@@ -24,10 +24,11 @@ class WorldRenderer {
 
 
     /**
-     * Draws all level objects, shifted by the camera.
+     * Draws all level objects, shifted by the camera. The camera is rounded to whole pixels, so the sections join without a line.
      */
     drawObjects() {
-        this.ctx.translate(this.camera_x, 0);
+        let cameraX = Math.round(this.camera_x);
+        this.ctx.translate(cameraX, 0);
 
         this.addObjectsToMap(this.level.backgroundObjects);
         this.addObjectsToMap(this.level.coins);
@@ -38,7 +39,7 @@ class WorldRenderer {
         this.addObjectsToMap(this.level.enemies);
         this.addObjectsToMap(this.bubbles);
 
-        this.ctx.translate(-this.camera_x, 0);
+        this.ctx.translate(-cameraX, 0);
     }
 
 
