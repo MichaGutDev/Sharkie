@@ -1,3 +1,13 @@
+/* Game Area */
+
+.game {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* End Game Area */
+
 /* Touch Controls */
 
 .touch-controls {
@@ -27,6 +37,7 @@
     align-items: center;
     cursor: pointer;
     touch-action: none;
+    -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
 }

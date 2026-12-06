@@ -43,36 +43,37 @@
             </canvas>
             <div id="touchControls" class="touch-controls d-none" oncontextmenu="return false">
                 <div class="touch-arrows">
-                    <button class="touch-btn touch-up" aria-label="Swim up" onpointerdown="setTouchKey('UP', true)"
-                        onpointerup="setTouchKey('UP', false)" onpointerleave="setTouchKey('UP', false)">
+                    <button class="touch-btn touch-up" aria-label="Swim up"
+                        onpointerdown="setTouchKey('UP', true)" onpointerup="setTouchKey('UP', false)"
+                        onpointerleave="setTouchKey('UP', false)" onpointercancel="setTouchKey('UP', false)">
                         <img src="./img/icons/arrow-up.svg" alt="">
                     </button>
                     <button class="touch-btn touch-left" aria-label="Swim left"
                         onpointerdown="setTouchKey('LEFT', true)" onpointerup="setTouchKey('LEFT', false)"
-                        onpointerleave="setTouchKey('LEFT', false)">
+                        onpointerleave="setTouchKey('LEFT', false)" onpointercancel="setTouchKey('LEFT', false)">
                         <img src="./img/icons/arrow-left.svg" alt="">
                     </button>
                     <button class="touch-btn touch-right" aria-label="Swim right"
                         onpointerdown="setTouchKey('RIGHT', true)" onpointerup="setTouchKey('RIGHT', false)"
-                        onpointerleave="setTouchKey('RIGHT', false)">
+                        onpointerleave="setTouchKey('RIGHT', false)" onpointercancel="setTouchKey('RIGHT', false)">
                         <img src="./img/icons/arrow-right.svg" alt="">
                     </button>
                     <button class="touch-btn touch-down" aria-label="Swim down"
                         onpointerdown="setTouchKey('DOWN', true)" onpointerup="setTouchKey('DOWN', false)"
-                        onpointerleave="setTouchKey('DOWN', false)">
+                        onpointerleave="setTouchKey('DOWN', false)" onpointercancel="setTouchKey('DOWN', false)">
                         <img src="./img/icons/arrow-down.svg" alt="">
                     </button>
                 </div>
                 <div class="touch-actions">
                     <button class="touch-btn touch-action" aria-label="Fin slap"
                         onpointerdown="setTouchKey('SPACE', true)" onpointerup="setTouchKey('SPACE', false)"
-                        onpointerleave="setTouchKey('SPACE', false)">SLAP</button>
+                        onpointerleave="setTouchKey('SPACE', false)" onpointercancel="setTouchKey('SPACE', false)">SLAP</button>
                     <button class="touch-btn touch-action touch-bubble" aria-label="Bubble"
                         onpointerdown="setTouchKey('D', true)" onpointerup="setTouchKey('D', false)"
-                        onpointerleave="setTouchKey('D', false)">BUBBLE</button>
+                        onpointerleave="setTouchKey('D', false)" onpointercancel="setTouchKey('D', false)">BUBBLE</button>
                     <button class="touch-btn touch-action touch-poison" aria-label="Poison bubble"
                         onpointerdown="setTouchKey('F', true)" onpointerup="setTouchKey('F', false)"
-                        onpointerleave="setTouchKey('F', false)">
+                        onpointerleave="setTouchKey('F', false)" onpointercancel="setTouchKey('F', false)">
                         <img src="./img/4. Marcadores/Posión/Animada/1.png" alt="">
                         POISON
                     </button>
