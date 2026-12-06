@@ -13,6 +13,7 @@ class JellyFish extends Enemy {
     };
     speedY = 0.5;
     floatRange = 60;
+    riseSpeed = 1;
     damage = 10;
 
     IMAGES_MOVE = [
@@ -56,6 +57,7 @@ class JellyFish extends Enemy {
     animate() {
         this.moveLeft();
         this.floatUpDown();
+        this.riseWhenDead();
         setStoppableInterval(() => {
             if (this.isDead()) {
                 this.playAnimationOnce(this.IMAGES_DEAD);
@@ -76,6 +78,18 @@ class JellyFish extends Enemy {
                 if (this.y > this.startY + this.floatRange || this.y < this.startY - this.floatRange) {
                     this.speedY = -this.speedY;
                 }
+            }
+        }, 1000 / 60);
+    }
+
+
+    /**
+     * Lets the defeated jellyfish rise in its bubble until it has left the canvas.
+     */
+    riseWhenDead() {
+        setStoppableInterval(() => {
+            if (this.isDead() && this.y + this.height > 0) {
+                this.y -= this.riseSpeed;
             }
         }, 1000 / 60);
     }
