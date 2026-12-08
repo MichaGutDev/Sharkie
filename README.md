@@ -5,11 +5,11 @@ A 2D underwater game in the browser: swim through the sea as Sharkie, defeat jel
 
 ## Live Demo
 
-[Play Sharkie](https://michagutdev.github.io/Sharkie/)
+[![Play Sharkie](https://img.shields.io/badge/%E2%96%B6%20Play%20Sharkie-0a7bbd?style=for-the-badge)](https://michagutdev.github.io/Sharkie/)
 
-## Preview
+Play directly in the browser, no installation needed. Works with the keyboard on desktop and with touch controls on phones and tablets in landscape mode.
 
-![Preview](img/preview.png)
+[![Preview](img/preview.png)](https://michagutdev.github.io/Sharkie/)
 
 ## Features
 
