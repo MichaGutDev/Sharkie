@@ -3,6 +3,10 @@
 A 2D underwater game in the browser: swim through the sea as Sharkie, defeat jellyfish and puffer fish, collect coins and poison bottles and beat the Orca at the end of the level. Built with plain HTML, CSS and vanilla JavaScript on an HTML5 canvas – no framework, no build tools.
 
 
+## Live Demo
+
+[Play Sharkie](https://michagutdev.github.io/Sharkie/)
+
 ## Preview
 
 ![Preview](img/preview.png)
